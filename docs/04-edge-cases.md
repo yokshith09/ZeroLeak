@@ -54,6 +54,8 @@ Each case has an ID, the expected behaviour, which stage owns it, and how it is 
 | C8 | Chat speaker: `[7:02 PM] Nandini Hegde:`, `12/03/24, 19:05 - Ravi K:`, `[12.03.24 19:06] Ravi:` | speaker → `PERSON` (works regex-only) | regex | T |
 | C9 | Timestamped non-speakers: `10:15 Error:`, `12:01:33 INFO:`, `9:30 Standup:`, `09:30 - Planning:`, `[9:00 AM] You:` | not masked | regex (needs `[..]` or `date, time -`) | T |
 | C10 | Spaced PAN `J W X C J 1 9 4 0 C` typed FINANCIAL_ID by the model | re-labelled `GOV_ID` (label only, never dropped) | pipeline | T |
+| C11 | Written dates (`18 March 2027`, `December 16, 2026` in news prose) | **not regex-covered on purpose** — same shape in a private date (DOB, joining date) and a public news/changelog date, no reliable context signal found in time; tried as a regex (2026-12-17) and reverted after it caused clean-text false positives; PRIVATE_DATE recall on unseen written-date wording stays model-only | — | T |
+| C12 | Model-typed `GOV_ID` not matching Aadhaar (12 digits, OCR-tolerant for `O`/`l`/`I`/`B`/`S` digit look-alikes), PAN, or GSTIN (`smishra_fin`, `MRN-458921`, `98492 31045`) | demoted to `FINANCIAL_ID` (label only, never dropped; regex `GOV_ID` untouched; OCR-damaged Aadhaar stays `GOV_ID`) | pipeline | T |
 
 ## D. Alignment and merging (Stage 3)
 

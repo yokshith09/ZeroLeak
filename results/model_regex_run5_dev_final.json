@@ -1,0 +1,124 @@
+{
+  "system": "model+regex",
+  "date": "2026-12-17 22:58",
+  "splits": {
+    "dev_clean": {
+      "macro_f1": 0.0,
+      "critical_leak_rate": null,
+      "clean_fp_rate": 0.0,
+      "n_cases": 100
+    },
+    "dev_pii": {
+      "macro_f1": 0.9815384615384616,
+      "critical_leak_rate": 0.0,
+      "clean_fp_rate": null,
+      "n_cases": 100
+    },
+    "dev_v2": {
+      "macro_f1": 0.822172463968931,
+      "critical_leak_rate": 0.0,
+      "clean_fp_rate": 0.0,
+      "n_cases": 160
+    }
+  },
+  "overall": {
+    "macro_f1": 0.974668902898106,
+    "critical_leak_rate": 0.0,
+    "clean_fp_rate": 0.0,
+    "n_cases": 360,
+    "per_type": {
+      "ADDRESS": {
+        "p": 0.7692307692307693,
+        "r": 1.0,
+        "f1": 0.8695652173913044,
+        "n_gold": 10
+      },
+      "API_SECRET": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      },
+      "CREDENTIAL": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 20
+      },
+      "EMAIL": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      },
+      "FINANCIAL_AMT": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 20
+      },
+      "FINANCIAL_ID": {
+        "p": 1.0,
+        "r": 0.9833333333333333,
+        "f1": 0.9915966386554621,
+        "n_gold": 60
+      },
+      "GOV_ID": {
+        "p": 0.9836065573770492,
+        "r": 1.0,
+        "f1": 0.9917355371900827,
+        "n_gold": 60
+      },
+      "INDIRECT_PII": {
+        "p": 0.8,
+        "r": 0.8,
+        "f1": 0.8000000000000002,
+        "n_gold": 10
+      },
+      "INTERNAL_NET": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      },
+      "MEDICAL_PHI": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 10
+      },
+      "ORG_PRIVATE": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 10
+      },
+      "PERSON": {
+        "p": 1.0,
+        "r": 0.9363636363636364,
+        "f1": 0.9671361502347418,
+        "n_gold": 440
+      },
+      "PHONE": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 40
+      },
+      "PRIVATE_DATE": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 10
+      },
+      "USERNAME": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      }
+    }
+  },
+  "seconds_per_case": 0.0006,
+  "tag": "run5_dev_final"
+}

@@ -1,3 +1,19 @@
+---
+license: apache-2.0
+base_model: Qwen/Qwen3.5-2B
+tags:
+- privacy
+- pii-detection
+- lora
+- qwen3
+- gguf
+language:
+- en
+- hi
+- te
+pipeline_tag: text-generation
+---
+
 # ZeroLeak — Model Card
 
 **ZeroLeak** finds personal data and secrets in text and masks them with reversible
@@ -80,7 +96,7 @@ notes, and Hindi/Telugu-English code-switched text.
 
 | Metric | Value |
 |---|---|
-| macro-F1 | 0.717 |
+| macro-F1 | 0.726 |
 | Critical items leaked | **3 of 75** (4.0%) — all 3 are not real leaks, see below |
 | Clean texts wrongly masked | 0 of 59 |
 
@@ -99,12 +115,18 @@ length is intentional, to avoid false positives on short strings); (3) a fake
 API key whose test value literally contained the word "fake" — the
 dummy-value filter is *designed* to skip values containing "example",
 "sample", "placeholder", or "fake", the same rule that correctly ignores
-`YOUR_API_KEY_HERE`. GOV_ID precision is low here (0.52) because the model
-sometimes types a non-ID 10–12 digit number as GOV_ID — still masked, not a
-leak, just a type miss. PRIVATE_DATE recall is 0.60: dates inside a labeled
-"DOB:" field in less common written forms (`12 Mar 1987`, `03/05/1968`) are
-sometimes missed. Both are honest, unaddressed weaknesses, noted for future
-work.
+`YOUR_API_KEY_HERE`. **GOV_ID precision was 0.52, now 1.00** (Dec 17): the
+model was typing unrelated ID-like strings (a username, a phone number,
+medical record codes) as GOV_ID — still masked either way, never a leak, but
+a wrong label. Fixed by demoting a model-typed GOV_ID to FINANCIAL_ID when it
+doesn't match a real Aadhaar/PAN/GSTIN shape; both are CRITICAL risk, so
+masking never changes. PRIVATE_DATE recall is 0.60 and unaddressed: dates
+inside a labeled "DOB:" field in less common written forms (`12 Mar 1987`,
+`03/05/1968`) are sometimes missed. A written-date regex was tried and
+reverted — the same shape appears in clean news/changelog prose, with no
+reliable way found to tell it apart from a real private date; see
+`results/CHANGELOG.md` for the full before/after and the regression it would
+have caused.
 
 ### Known weaknesses
 

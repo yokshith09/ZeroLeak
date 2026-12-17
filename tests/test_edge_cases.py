@@ -502,6 +502,33 @@ def test_webhook_signing_secret():
         "key=whsec_8a9b7c6d5e4f3a2b1c0d9e8f7a6b5c4d customer=x@example.com")
 
 
+def test_written_date_shape_not_overclaimed_by_regex():
+    # a written-date regex was tried and reverted: the shape is identical in clean news prose
+    # and in a private date, with no reliable context signal found. Must stay model-only, unmasked here.
+    assert not found("signed the deal in Brussels on December 16, 2026", "PRIVATE_DATE")
+    assert not found("Release v3.12.0 (2026-11-30) drops Python 3.9 support", "PRIVATE_DATE")
+    assert not found("12/03/24, 19:05 - Ravi K: ok", "PRIVATE_DATE")
+
+
+def test_gov_id_demoted_when_shape_does_not_match():
+    for text, val in [
+        ("account owner smishra_fin was unlocked", "smishra_fin"),
+        ("lab report for MRN-458921: creatinine 1.4", "MRN-458921"),
+        ("reachable at 98492 31045 for a callback", "98492 31045"),
+    ]:
+        r = protect(text, model=lambda c: [{"text": val, "type": "GOV_ID"}])
+        assert [s.type for s in r.spans] == ["FINANCIAL_ID"], (text, r.spans)
+    # real GOV_ID shapes must still come through as GOV_ID, model or regex
+    r = protect("PAN ABCPE1234F on file", model=lambda c: [{"text": "ABCPE1234F", "type": "GOV_ID"}])
+    assert [s.type for s in r.spans] == ["GOV_ID"]
+    r = protect(f"id {fmt(BAD)} ok", model=lambda c: [{"text": fmt(BAD), "type": "GOV_ID"}])
+    assert [s.type for s in r.spans] == ["GOV_ID"]
+    # OCR-damaged Aadhaar (0->O, 1->l): must stay GOV_ID, not get demoted
+    ocr_aadhaar = "2367944726O2"
+    r = protect(f"Aadhar no {ocr_aadhaar}", model=lambda c: [{"text": ocr_aadhaar, "type": "GOV_ID"}])
+    assert [s.type for s in r.spans] == ["GOV_ID"]
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):

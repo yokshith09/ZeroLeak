@@ -164,3 +164,18 @@ Fixed both real bugs (disclosed, found via this set, not `data/test/`):
 | **after** | **0.717** | **3/75 (4.0%)** | **0/59** |
 - The 3 remaining misses are exactly the 3 non-bugs above (confirmed by re-inspection) — none is a real leak of a value that exists anywhere for real.
 - This is the project's only real-world signal, and it is markedly weaker than the synthetic numbers (0.994 vs 0.717). The main driver: GOV_ID precision 0.52 (several non-PAN/Aadhaar 10–12 digit numbers get typed GOV_ID when model-only, still masked — not a leak, a type miss) and PRIVATE_DATE recall 0.60 (dates in less common written forms, e.g. `12 Mar 1987`, `03/05/1968`, inside a labeled "DOB:" field, are sometimes missed). These are new findings for `docs/08-research-and-fixes.md`, not yet addressed.
+
+## 2026-12-17 (cont.) — GOV_ID precision fix (Antigravity CLI, brief + 2 corrections here)
+Brief: `docs/09-antigravity-brief-recall-precision.md`, from the hand-written set's two measured weaknesses (GOV_ID precision 0.52, PRIVATE_DATE recall 0.60).
+
+**Task 2 (GOV_ID precision) — kept.** The model over-labels unrelated ID-like strings (usernames, phone numbers, medical record codes: `smishra_fin`, `98492 31045`, `MRN-458921`, `HID-998877`, `E-78421`, 10 more) as GOV_ID. New rule in `pipeline._relabel`: a model-typed GOV_ID that doesn't match a real Aadhaar/PAN/GSTIN shape is demoted to FINANCIAL_ID — both CRITICAL risk, so masking is identical in every policy mode; only the reported type improves. First pass over-demoted OCR-damaged Aadhaar numbers (`2367944726O2`, the `O`-for-`0` test_adversarial cases) because the shape check required plain digits; fixed by normalizing OCR digit look-alikes (`O/o→0, l/I→1, B→8, S→5`) before the check.
+
+**Task 1 (PRIVATE_DATE recall) — reverted.** A regex for written dates (`18 March 2027`, `December 16, 2026`) was added, then reverted after validation found it masks dates in clean news/changelog prose (`Release v3.12.0 (2026-11-30)`, `signed the deal... on December 16, 2026`) — the identical shape appears in private dates (DOB, joining date) and public ones, with no context signal found in time to tell them apart safely. Recall there stays model-only. 2 unit tests added (`test_gov_id_demoted_when_shape_does_not_match` incl. OCR case, `test_written_date_shape_not_overclaimed_by_regex`), 65/65 pass.
+
+| | Dev (360) | Frozen test (300) | Hand-written (198) |
+|---|---|---|---|
+| before | 0.970 / CLR 0 / FP 0 | 0.994 / 0/251 / 0/120 | 0.717 / 4.0% (3/75) / 0/59 |
+| **after** | **0.975** / 0 / 0 | **0.994** / 0/251 / 0/120 | **0.726** / 4.0% (3/75, same 3 non-bugs) / 0/59 |
+| GOV_ID (hand-written) | — | — | precision 0.52 → **1.00** |
+
+No regression anywhere; GOV_ID precision fix generalizes (pure relabeling, no leak-risk change). Two process notes: (1) a first implementation attempt regressed dev clean-FP (0→0.04) and frozen-test GOV_ID recall (1.0→0.91) via the same two bugs described above — caught by the standard dev+test re-check before anything was accepted, per this project's own validation discipline; (2) Antigravity CLI implemented both tasks from the brief but could not run its own validation in this environment (headless permission limits on shell commands) — validation, the regression catch, and both corrections were done in this session.

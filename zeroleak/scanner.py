@@ -112,6 +112,10 @@ _NOT_SPEAKERS = {"you", "me", "system", "admin", "bot", "meta ai", "error", "war
                  "note", "status", "update", "reminder", "agenda", "meeting", "call", "lunch", "break", "deadline"}
 _ASSIGN = re.compile(r"(?i)\b(?:\w*?_)?(pass(?:word|wd)?|pwd|secret|token|api[_-]?key|access[_-]?key|"
                      r"auth[_-]?token)\w*[\"']?\s*[:=]\s*[\"']?([^\s\"',;]+)")
+# NOTE: a regex for written dates ("18 March 2027") was tried and reverted (2026-12-17):
+# the identical shape appears in clean news/prose ("signed the deal on December 16, 2026") and in
+# private dates (DOB, joining date), with no reliable context signal distinguishing the two found
+# in time. Reverting keeps clean_fp_rate at 0; PRIVATE_DATE recall on unseen wording is model-only.
 
 
 def scan(text: str) -> list[Span]:

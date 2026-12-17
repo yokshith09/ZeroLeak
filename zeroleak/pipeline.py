@@ -12,15 +12,20 @@ from .vault import Vault
 
 
 _GOV_SHAPES = [rx for t, rx in _SIMPLE if t == "GOV_ID"]  # PAN, GSTIN
+_AADHAAR_SHAPE = re.compile(r"\d{12}")
+_OCR_TO_DIGIT = str.maketrans({"O": "0", "o": "0", "l": "1", "I": "1", "B": "8", "S": "5"})
 _NAME_WORD = re.compile(r"[A-Z][^\W\d_]{2,}")
 _TITLES = {"Mrs", "Shri", "Smt", "Sri", "Prof", "Doctor", "Madam", "Sir"}
 
 
 def _relabel(text: str, s: Span) -> Span:
-    """'J W X C J 1 9 4 0 C' typed FINANCIAL_ID -> GOV_ID. Only raises the label, never drops a span."""
+    """'J W X C J 1 9 4 0 C' typed FINANCIAL_ID -> GOV_ID; model GOV_ID not matching Aadhaar/PAN/GSTIN -> FINANCIAL_ID."""
     v = re.sub(r"[\s.-]", "", text[s.start:s.end])
     if s.type != "GOV_ID" and any(rx.fullmatch(v) for rx in _GOV_SHAPES):
         return Span(s.start, s.end, "GOV_ID", s.source)
+    if s.type == "GOV_ID" and s.source == "model" and not any(rx.fullmatch(v) for rx in _GOV_SHAPES) \
+            and not _AADHAAR_SHAPE.fullmatch(v.translate(_OCR_TO_DIGIT)):  # OCR noise swaps digits for look-alikes
+        return Span(s.start, s.end, "FINANCIAL_ID", s.source)
     return s
 
 

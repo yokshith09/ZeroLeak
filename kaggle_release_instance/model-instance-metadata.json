@@ -1,0 +1,14 @@
+{
+  "ownerSlug": "yokshithkuchipudi",
+  "modelSlug": "zeroleak",
+  "instanceSlug": "run3-q4_k_m-gguf",
+  "framework": "gguf",
+  "overview": "Run 3: Qwen3.5-2B + LoRA, merged and quantized to Q4_K_M GGUF for CPU inference with llama.cpp. Also includes the LoRA adapter alone (adapter/) for use with the full-precision base model via PEFT/transformers.",
+  "usage": "# Model Format\n\n`zeroleak-run3-Q4_K_M.gguf`: merged base + LoRA weights, quantized Q4_K_M (~1.3GB), for `llama.cpp` / `llama-server` CPU inference.\n\n`adapter/adapter_model.safetensors` + `adapter/adapter_config.json`: the LoRA adapter alone (r=16, alpha=32), to load on top of the full-precision `Qwen/Qwen3.5-2B` base with PEFT.\n\n# Training Data\n\n5,000 synthetic rows (fictional names/IDs, valid checksums, no real person) + 1,390 rows translated/localized via Adaption Adaptive Data (Hindi/Telugu/Indian-English). No real personal data anywhere.\n\n# Model Inputs\n\nA text chunk (prose, chat export, log, email, etc.) wrapped in the ZeroLeak prompt template -- see `zeroleak/model.py` in the code repo.\n\n# Model Outputs\n\n`{\"spans\":[{\"text\":...,\"type\":...}]}` -- every private/secret span found, typed against a 15-type taxonomy. Never used directly: a deterministic Python filter + independent regex/checksum scanner always run alongside it.\n\n# Model Usage\n\n```\nllama-server -m zeroleak-run3-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 4096 --jinja\npython -m zeroleak.cli protect --model-url http://127.0.0.1:8080 --mode BALANCED < input.txt\n```\n\n# Fine-tuning\n\nTrained with LoRA (r=16, alpha=32, all-linear modules), 3 epochs, lr 1e-4, via Adaption AutoScientist on top of `Qwen/Qwen3.5-2B`.\n\n# Changelog\n\n- Run 1 (hints in prompt): macro-F1 0.564\n- Run 2 (no hints, hard negatives): macro-F1 0.978, then 0.994 after post-processing fixes\n- Run 3 (more name/medical variety): macro-F1 0.989, released here as the final model\n- Full history, every fix disclosed: https://github.com/yokshith09/ZeroLeak/blob/main/results/CHANGELOG.md\n",
+  "licenseName": "Apache 2.0",
+  "fineTunable": true,
+  "trainingData": [],
+  "modelInstanceType": "ExternalVariant",
+  "baseModelInstanceId": 0,
+  "externalBaseModelUrl": "https://huggingface.co/Qwen/Qwen3.5-2B"
+}
