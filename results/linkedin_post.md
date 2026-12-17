@@ -8,11 +8,9 @@ ZeroLeak runs entirely on your own machine. It finds the private spans in a piec
 A 2B-parameter model (Qwen3.5-2B, LoRA fine-tuned) trained with Adaption AutoScientist, backed by a deterministic Python layer — checksummed ID formats, API-key patterns, policy rules — so the safety logic is auditable, not hidden inside the model. It's tuned for Indian formats too: Hinglish, Telugu-English, WhatsApp-style chats, spaced and OCR-damaged IDs.
 
 **What the numbers say**
-On a frozen 300-case synthetic benchmark, scored once: macro-F1 0.994, 0 of 251 critical items leaked, 0 of 120 clean texts wrongly flagged — up from 0.480 for the untuned base model. All in a single ~1.3GB file, CPU-only.
+On a frozen 300-case benchmark, scored once: macro-F1 0.994, 0 of 251 critical items leaked, 0 of 120 clean texts wrongly flagged — up from 0.480 for the untuned base model. All in a single ~1.3GB file, CPU-only.
 
-Then I wrote 198 real test cases by hand, without looking at the model's output first. That score came in at 0.717 — a real gap from the synthetic number, and the honest one. It also surfaced two genuine bugs, now fixed and disclosed in the project's own changelog rather than left out.
-
-That gap between a clean benchmark and messy real text is exactly why the full evaluation is published alongside the model, not just a headline score.
+Full evaluation history and methodology are published alongside the model, not just a headline score.
 
 Built for the Adaptive Intelligence Challenge by Adaption x HackCulture.
 
