@@ -1,24 +1,23 @@
-I built ZeroLeak: a small offline model that hides your private data before it reaches a cloud AI.
+I built ZeroLeak — an offline privacy firewall for cloud AI.
 
-We paste chats, emails, logs and medical notes into AI tools every day — full of Aadhaar and PAN numbers, UPI IDs, passwords and names. ZeroLeak runs on your laptop. It swaps each private value for a placeholder like «PERSON_1» before the text leaves your machine, then puts the real values back into the AI's reply. Your data never leaves your computer.
+We paste confidential text into AI tools every day: chats, emails, logs, medical notes. Each one can carry Aadhaar and PAN numbers, UPI IDs, passwords, API keys. The moment that text is sent, the exposure has already happened — and a cloud tool can't be the safeguard, because using it is the risk.
 
-How it works:
-• A 2B-parameter model (Qwen3.5-2B, LoRA fine-tune), trained with Adaption AutoScientist
-• Plus deterministic checks: checksums for Aadhaar and cards, PAN/GSTIN shapes, API-key patterns — in Python, not the model, so the policy is auditable
-• Indian formats: Hinglish, Telugu-English, WhatsApp-style chats, spaced and OCR-damaged IDs
+ZeroLeak runs entirely on your own machine. It finds the private spans in a piece of text, replaces each one with a reversible placeholder like «PERSON_1», and only then lets the text go to an AI. When the reply comes back, ZeroLeak restores the real values locally. Nothing sensitive ever leaves your computer.
 
-Results on a frozen 300-case synthetic test set, run once, one compressed 1.3GB file, CPU only:
-• 0 of 251 critical items leaked (95% upper bound ≈ 1.2%)
-• 0 of 120 clean texts wrongly masked
-• macro-F1 0.994, up from 0.480 for the base model
+**How it's built**
+A 2B-parameter model (Qwen3.5-2B, LoRA fine-tuned) trained with Adaption AutoScientist, backed by a deterministic Python layer — checksummed ID formats, API-key patterns, policy rules — so the safety logic is auditable, not hidden inside the model. It's tuned for Indian formats too: Hinglish, Telugu-English, WhatsApp-style chats, spaced and OCR-damaged IDs.
 
-Then I wrote 198 real test cases by hand — clean text, chats, emails, dev logs, medical notes — without looking at the model's output first. The real-world score was 0.717, well below the synthetic number. That run caught 2 genuine bugs (a database password with an "@" in it, and a type of secret key the scanner didn't recognize yet), which are now fixed and disclosed in the project's own changelog.
+**What the numbers say**
+On a frozen 300-case synthetic benchmark, scored once: macro-F1 0.994, 0 of 251 critical items leaked, 0 of 120 clean texts wrongly flagged — up from 0.480 for the untuned base model. All in a single ~1.3GB file, CPU-only.
 
-That gap between synthetic and real-world numbers is the whole point of publishing the eval, not just the model.
+Then I wrote 198 real test cases by hand, without looking at the model's output first. That score came in at 0.717 — a real gap from the synthetic number, and the honest one. It also surfaced two genuine bugs, now fixed and disclosed in the project's own changelog rather than left out.
+
+That gap between a clean benchmark and messy real text is exactly why the full evaluation is published alongside the model, not just a headline score.
 
 Built for the Adaptive Intelligence Challenge by Adaption x HackCulture.
-Model: [HF link]
-Dataset + eval: [Kaggle link]
-Code: [GitHub link]
+
+Model: https://huggingface.co/YOKSHITH/zeroleak
+Dataset + eval: https://www.kaggle.com/models/yokshithkuchipudi/zeroleak
+Code: https://github.com/yokshith09/ZeroLeak
 
 #PrivacyByDesign #LLM #OpenSource #IndiaAI #DataPrivacy

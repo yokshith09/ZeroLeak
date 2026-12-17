@@ -26,8 +26,11 @@ The test set in `data/test/` is frozen (see `data/test/MANIFEST.md`). Score hist
 > frozen copies from the Kaggle release linked below. Hashes are in `data/test/MANIFEST.md`.
 
 ## Release
-- Model (Hugging Face): <!-- link filled in after upload -->
-- Dataset + eval sets (Kaggle): <!-- link filled in after upload -->
+- Model (Hugging Face): https://huggingface.co/YOKSHITH/zeroleak
+- Model (Kaggle): https://www.kaggle.com/models/yokshithkuchipudi/zeroleak
+- Model card with full evaluation results and honest limits: [MODEL_CARD.md](MODEL_CARD.md)
+
+Built for the Adaptive Intelligence Challenge by Adaption x HackCulture.
 
 ## Docs
 - `docs/02-zeroleak-spec-v2.md`: what we build and why (the source of truth)
