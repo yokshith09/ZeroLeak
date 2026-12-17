@@ -20,6 +20,15 @@ python -m zeroleak.evaluate --system regex                     # results/regex.j
 ```
 The test set in `data/test/` is frozen (see `data/test/MANIFEST.md`). Score history is in `results/CHANGELOG.md`.
 
+> The actual `.jsonl` data files (training, test, dev, check, hand-written) are **not** in this
+> git repo — they're full of secret-*shaped* synthetic strings by design, which trips GitHub's
+> secret scanner on every push. Regenerate them with `python -m zeroleak.datagen`, or get the
+> frozen copies from the Kaggle release linked below. Hashes are in `data/test/MANIFEST.md`.
+
+## Release
+- Model (Hugging Face): <!-- link filled in after upload -->
+- Dataset + eval sets (Kaggle): <!-- link filled in after upload -->
+
 ## Docs
 - `docs/02-zeroleak-spec-v2.md`: what we build and why (the source of truth)
 - `docs/03-architecture.md`: stages, data contracts, user flow
