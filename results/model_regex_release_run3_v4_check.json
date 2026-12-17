@@ -1,0 +1,21 @@
+{
+  "system": "model+regex",
+  "date": "2026-12-17 20:46",
+  "splits": {
+    "check_clean_v1": {
+      "macro_f1": 0.0,
+      "critical_leak_rate": null,
+      "clean_fp_rate": 0.0,
+      "n_cases": 60
+    }
+  },
+  "overall": {
+    "macro_f1": 0.0,
+    "critical_leak_rate": null,
+    "clean_fp_rate": 0.0,
+    "n_cases": 60,
+    "per_type": {}
+  },
+  "seconds_per_case": 0.0001,
+  "tag": "release_run3_v4_check"
+}

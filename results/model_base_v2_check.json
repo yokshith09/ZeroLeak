@@ -1,0 +1,58 @@
+{
+  "system": "model",
+  "date": "2026-12-13 16:56",
+  "splits": {
+    "check_clean_v1": {
+      "macro_f1": 0.0,
+      "critical_leak_rate": null,
+      "clean_fp_rate": 0.6666666666666666,
+      "n_cases": 60
+    }
+  },
+  "overall": {
+    "macro_f1": 0.0,
+    "critical_leak_rate": null,
+    "clean_fp_rate": 0.6666666666666666,
+    "n_cases": 60,
+    "per_type": {
+      "ADDRESS": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 0
+      },
+      "GOV_ID": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 0
+      },
+      "INTERNAL_NET": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 0
+      },
+      "ORG_PRIVATE": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 0
+      },
+      "PERSON": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 0
+      },
+      "PRIVATE_DATE": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 0
+      }
+    }
+  },
+  "seconds_per_case": 1.0393,
+  "tag": "base_v2_check"
+}

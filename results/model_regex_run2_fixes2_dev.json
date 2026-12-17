@@ -1,0 +1,124 @@
+{
+  "system": "model+regex",
+  "date": "2026-12-13 22:51",
+  "splits": {
+    "dev_clean": {
+      "macro_f1": 0.0,
+      "critical_leak_rate": null,
+      "clean_fp_rate": 0.04,
+      "n_cases": 100
+    },
+    "dev_pii": {
+      "macro_f1": 0.9721794383021986,
+      "critical_leak_rate": 0.0,
+      "clean_fp_rate": null,
+      "n_cases": 100
+    },
+    "dev_v2": {
+      "macro_f1": 0.6487094092480509,
+      "critical_leak_rate": 0.0,
+      "clean_fp_rate": 0.0,
+      "n_cases": 160
+    }
+  },
+  "overall": {
+    "macro_f1": 0.9452086302102253,
+    "critical_leak_rate": 0.0,
+    "clean_fp_rate": 0.02857142857142857,
+    "n_cases": 360,
+    "per_type": {
+      "ADDRESS": {
+        "p": 0.8333333333333334,
+        "r": 1.0,
+        "f1": 0.9090909090909091,
+        "n_gold": 10
+      },
+      "API_SECRET": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      },
+      "CREDENTIAL": {
+        "p": 0.8333333333333334,
+        "r": 1.0,
+        "f1": 0.9090909090909091,
+        "n_gold": 20
+      },
+      "EMAIL": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      },
+      "FINANCIAL_AMT": {
+        "p": 0.8695652173913043,
+        "r": 1.0,
+        "f1": 0.9302325581395349,
+        "n_gold": 20
+      },
+      "FINANCIAL_ID": {
+        "p": 0.7763157894736842,
+        "r": 0.9833333333333333,
+        "f1": 0.8676470588235294,
+        "n_gold": 60
+      },
+      "GOV_ID": {
+        "p": 0.9836065573770492,
+        "r": 1.0,
+        "f1": 0.9917355371900827,
+        "n_gold": 60
+      },
+      "INDIRECT_PII": {
+        "p": 0.6153846153846154,
+        "r": 0.8,
+        "f1": 0.6956521739130435,
+        "n_gold": 10
+      },
+      "INTERNAL_NET": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      },
+      "MEDICAL_PHI": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 10
+      },
+      "ORG_PRIVATE": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 10
+      },
+      "PERSON": {
+        "p": 1.0,
+        "r": 0.7772727272727272,
+        "f1": 0.8746803069053708,
+        "n_gold": 440
+      },
+      "PHONE": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 40
+      },
+      "PRIVATE_DATE": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 10
+      },
+      "USERNAME": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 30
+      }
+    }
+  },
+  "seconds_per_case": 0.0007,
+  "tag": "run2_fixes2_dev"
+}

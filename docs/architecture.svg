@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1060" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#0f172a}
+      .s{font-size:12px;fill:#334155}
+      .x{font-size:11px;fill:#64748b}
+      .lane{font-size:17px;font-weight:700;fill:#0f172a}
+      .code{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.5}
+      .ai{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.5}
+      .cloud{fill:#ffedd5;stroke:#c2410c;stroke-width:1.5}
+      .ram{fill:#dcfce7;stroke:#15803d;stroke-width:1.5}
+      .user{fill:#f1f5f9;stroke:#475569;stroke-width:1.5}
+      .todo{stroke-dasharray:6 4}
+      .ln{stroke:#334155;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .lg{stroke:#15803d;stroke-width:1.8;fill:none;marker-end:url(#g)}
+      .ok{font-size:11px;font-weight:700;fill:#15803d}
+      .nb{font-size:11px;font-weight:700;fill:#b45309}
+    </style>
+  </defs>
+
+  <rect width="1500" height="1060" fill="#ffffff"/>
+  <text x="30" y="38" font-size="24" font-weight="700" fill="#0f172a">ZeroLeak — complete architecture</text>
+  <text x="30" y="60" class="s">Private text never leaves the laptop. Only placeholders reach cloud AI. Real values come back locally.</text>
+
+  <!-- legend -->
+  <g transform="translate(900,22)">
+    <rect x="0" y="0" width="22" height="14" class="code"/><text x="28" y="12" class="x">deterministic Python code</text>
+    <rect x="190" y="0" width="22" height="14" class="ai"/><text x="218" y="12" class="x">AI model</text>
+    <rect x="290" y="0" width="22" height="14" class="cloud"/><text x="318" y="12" class="x">Adaption cloud</text>
+    <rect x="0" y="22" width="22" height="14" class="ram"/><text x="28" y="34" class="x">RAM-only storage</text>
+    <rect x="190" y="22" width="22" height="14" class="user todo" fill="#fff"/><text x="218" y="34" class="x">dashed = to build</text>
+    <text x="318" y="34" class="ok">✓ = built &amp; tested</text>
+  </g>
+
+  <!-- LANE 1: user access -->
+  <rect x="20" y="78" width="1460" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="102" class="lane">1 · How the user reaches it</text>
+
+  <rect x="40" y="115" width="230" height="95" rx="8" class="user"/>
+  <text x="55" y="140" class="t">Any app</text>
+  <text x="55" y="160" class="s">ChatGPT · Claude · VS Code</text>
+  <text x="55" y="177" class="s">Outlook · Slack · Notepad</text>
+  <text x="55" y="196" class="x">user copies text: Ctrl+C</text>
+
+  <rect x="310" y="115" width="170" height="95" rx="8" class="user"/>
+  <text x="325" y="140" class="t">Clipboard</text>
+  <text x="325" y="160" class="s">the hand-off point</text>
+  <text x="325" y="177" class="s">works with every app</text>
+
+  <rect x="520" y="115" width="330" height="95" rx="8" class="code todo"/>
+  <text x="535" y="140" class="t">Tray app (always running)</text>
+  <text x="535" y="160" class="s">Ctrl+Alt+P = Protect clipboard</text>
+  <text x="535" y="177" class="s">Ctrl+Alt+R = Restore clipboard</text>
+  <text x="535" y="196" class="x">mode menu · Shred now · toast "6 masked"</text>
+  <text x="790" y="140" class="nb">to build</text>
+
+  <rect x="890" y="115" width="270" height="95" rx="8" class="code todo"/>
+  <text x="905" y="140" class="t">Right-click a file</text>
+  <text x="905" y="160" class="s">"Protect with ZeroLeak"</text>
+  <text x="905" y="177" class="s">→ file.protected.txt</text>
+  <text x="1100" y="140" class="nb">to build</text>
+
+  <rect x="1200" y="115" width="260" height="95" rx="8" class="code"/>
+  <text x="1215" y="140" class="t">CLI</text>
+  <text x="1215" y="160" class="s">zeroleak.cli protect / demo</text>
+  <text x="1215" y="177" class="s">(local web page: to build)</text>
+  <text x="1420" y="140" class="ok">✓</text>
+
+  <path d="M270,150 L310,150" class="ln"/>
+  <path d="M480,150 L520,150" class="ln"/>
+  <path d="M520,185 L480,185" class="lg"/>
+
+  <!-- LANE 2: protect pipeline -->
+  <rect x="20" y="245" width="1460" height="330" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="270" class="lane">2 · Protect pipeline — runs offline on the laptop (zeroleak/pipeline.py)</text>
+
+  <path d="M685,210 L685,232 L110,232 L110,290" class="ln"/>
+  <text x="120" y="228" class="x">raw text</text>
+
+  <rect x="40" y="290" width="160" height="110" rx="8" class="code"/>
+  <text x="52" y="314" class="t">0 · Chunker</text>
+  <text x="52" y="334" class="s">~3000-char pieces</text>
+  <text x="52" y="351" class="s">cut on line ends</text>
+  <text x="52" y="368" class="s">400-char overlap</text>
+  <text x="52" y="390" class="x">model.py: chunk_text</text>
+  <text x="178" y="314" class="ok">✓</text>
+
+  <rect x="240" y="290" width="230" height="110" rx="8" class="code"/>
+  <text x="252" y="314" class="t">1 · Pattern scanner</text>
+  <text x="252" y="334" class="s">regex + checksums (Verhoeff, Luhn)</text>
+  <text x="252" y="351" class="s">PAN · Aadhaar · card · UPI · keys</text>
+  <text x="252" y="368" class="s">dummy filter · entropy</text>
+  <text x="252" y="390" class="x">scanner.py · milliseconds</text>
+  <text x="448" y="314" class="ok">✓</text>
+
+  <rect x="240" y="420" width="230" height="130" rx="8" class="ai"/>
+  <text x="252" y="444" class="t">2 · Fine-tuned SLM</text>
+  <text x="252" y="464" class="s">names · indirect clues · Hinglish</text>
+  <text x="252" y="481" class="s">sentence passwords · noisy IDs</text>
+  <text x="252" y="498" class="s">real key vs dummy</text>
+  <text x="252" y="518" class="s">output: {"spans":[{text,type}]}</text>
+  <text x="252" y="538" class="x">model.py · seconds · optional</text>
+
+  <path d="M200,345 L240,345" class="ln"/>
+  <path d="M200,370 L220,370 L220,485 L240,485" class="ln"/>
+  <text x="362" y="414" class="x">independent (no hints)</text>
+
+  <rect x="510" y="290" width="280" height="260" rx="8" class="code"/>
+  <text x="522" y="314" class="t">3 · Verify + merge + policy</text>
+  <text x="522" y="338" class="s">① find each model span in the text</text>
+  <text x="522" y="355" class="s">    (exact → case/space tolerant)</text>
+  <text x="522" y="372" class="s">② not found → drop (hallucination)</text>
+  <text x="522" y="389" class="s">③ mask every occurrence</text>
+  <text x="522" y="406" class="s">④ policy filter BEFORE merge</text>
+  <text x="522" y="423" class="s">    STRICT / BALANCED / DEVELOPER</text>
+  <text x="522" y="440" class="s">⑤ overlaps: longest wins,</text>
+  <text x="522" y="457" class="s">    then higher risk, then regex</text>
+  <text x="522" y="485" class="x">align.py · taxonomy.py (15 types,</text>
+  <text x="522" y="500" class="x">3 risk tiers, policy table)</text>
+  <text x="768" y="314" class="ok">✓</text>
+  <path d="M470,345 L510,345" class="ln"/>
+  <path d="M470,485 L510,485" class="ln"/>
+
+  <rect x="830" y="290" width="250" height="150" rx="8" class="code"/>
+  <text x="842" y="314" class="t">4a · Masker</text>
+  <text x="842" y="336" class="s">replace by character offset</text>
+  <text x="842" y="353" class="s">«PERSON_1» «GOV_ID_1» …</text>
+  <text x="842" y="370" class="s">same value → same placeholder</text>
+  <text x="842" y="387" class="s">"Ananya" ↔ "Ananya Rao" linked</text>
+  <text x="842" y="404" class="s">report: counts only, no values</text>
+  <text x="842" y="428" class="x">vault.py: mask</text>
+  <text x="1058" y="314" class="ok">✓</text>
+  <path d="M790,365 L830,365" class="ln"/>
+
+  <rect x="830" y="460" width="250" height="95" rx="8" class="ram"/>
+  <text x="842" y="484" class="t">Vault (RAM only)</text>
+  <text x="842" y="504" class="s">«PERSON_1» = "Ananya Rao"</text>
+  <text x="842" y="521" class="s">30-min expiry · Shred · no disk</text>
+  <text x="842" y="543" class="x">vault.py: Vault</text>
+  <text x="1058" y="484" class="ok">✓</text>
+  <path d="M955,440 L955,460" class="lg"/>
+
+  <rect x="1120" y="290" width="340" height="120" rx="8" class="user"/>
+  <text x="1132" y="314" class="t">Cloud AI (ChatGPT etc.)</text>
+  <text x="1132" y="336" class="s">sees: "«PERSON_1» (PAN «GOV_ID_1»)</text>
+  <text x="1132" y="353" class="s">failed login with «CREDENTIAL_1»"</text>
+  <text x="1132" y="375" class="s">replies using the placeholders</text>
+  <text x="1132" y="396" class="x">only masked text ever goes online</text>
+  <path d="M1080,340 L1120,340" class="ln"/>
+  <text x="1086" y="332" class="x">paste</text>
+
+  <rect x="1120" y="430" width="340" height="125" rx="8" class="code"/>
+  <text x="1132" y="454" class="t">4b · Restore</text>
+  <text x="1132" y="474" class="s">finds «PERSON_1», PERSON_1, [Person 1],</text>
+  <text x="1132" y="491" class="s">&lt;person_1&gt; … → real value from vault</text>
+  <text x="1132" y="508" class="s">flags unknown tokens (AI invented)</text>
+  <text x="1132" y="525" class="s">and missing tokens (AI dropped)</text>
+  <text x="1132" y="545" class="x">vault.py: restore</text>
+  <text x="1438" y="454" class="ok">✓</text>
+  <path d="M1290,410 L1290,430" class="ln"/>
+  <text x="1298" y="424" class="x">copy reply</text>
+  <path d="M1120,510 L1080,510" class="lg"/>
+  <path d="M1460,492 L1475,492 L1475,175 L1460,175" class="ln"/>
+  <text x="1380" y="240" class="x">real answer → clipboard</text>
+
+  <!-- LANE 3: model serving -->
+  <rect x="20" y="590" width="1460" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="614" class="lane">3 · Model serving — local only</text>
+  <rect x="240" y="625" width="560" height="72" rx="8" class="ai todo"/>
+  <text x="252" y="648" class="t">llama-server at 127.0.0.1 (never the internet) + bearer token</text>
+  <text x="252" y="668" class="s">Qwen3.5-2B + our LoRA, merged → Q4 GGUF (~4 bits per weight, fits in a few GB of RAM)</text>
+  <text x="252" y="686" class="s">JSON schema forces the output format · temperature 0 · client refuses non-local URLs ✓</text>
+  <path d="M355,625 L355,550" class="ln"/>
+  <text x="365" y="582" class="x">HTTP on 127.0.0.1</text>
+  <rect x="840" y="625" width="620" height="72" rx="8" class="user"/>
+  <text x="852" y="648" class="t">If the model is down or returns bad JSON</text>
+  <text x="852" y="668" class="s">→ fall back to regex-only for that chunk, show a warning, never send unmasked text</text>
+  <text x="852" y="686" class="x">pipeline.py · fails closed ✓</text>
+
+  <!-- LANE 4: build & train -->
+  <rect x="20" y="725" width="1460" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="750" class="lane">4 · Build &amp; train — one time (laptop + Adaption cloud)</text>
+
+  <rect x="40" y="770" width="200" height="110" rx="8" class="code"/>
+  <text x="52" y="794" class="t">Data generator</text>
+  <text x="52" y="814" class="s">fictional personas</text>
+  <text x="52" y="831" class="s">templates → exact gold</text>
+  <text x="52" y="848" class="s">train / test pools apart</text>
+  <text x="52" y="868" class="x">datagen.py ✓ 2,000 seeds</text>
+
+  <rect x="270" y="770" width="190" height="110" rx="8" class="code"/>
+  <text x="282" y="794" class="t">Audit gate</text>
+  <text x="282" y="814" class="s">schema · span in text</text>
+  <text x="282" y="831" class="s">translations re-checked</text>
+  <text x="282" y="848" class="s">no test leakage</text>
+  <text x="282" y="868" class="x">audit.py ✓ 6218/6218 ok</text>
+  <path d="M240,825 L270,825" class="ln"/>
+
+  <rect x="490" y="770" width="240" height="110" rx="8" class="cloud todo"/>
+  <text x="502" y="794" class="t">Adaptive Data</text>
+  <text x="502" y="814" class="s">Blueprint: policy &amp; safety rules</text>
+  <text x="502" y="831" class="s">Expand: Hindi · Telugu · Hinglish</text>
+  <text x="502" y="848" class="s">estimate=True before paying</text>
+  <text x="502" y="868" class="x">Adaption MCP / SDK</text>
+  <path d="M460,825 L490,825" class="ln"/>
+
+  <rect x="760" y="770" width="170" height="110" rx="8" class="cloud todo"/>
+  <text x="772" y="794" class="t">Visualize</text>
+  <text x="772" y="814" class="s">ask questions about</text>
+  <text x="772" y="831" class="s">the data: coverage,</text>
+  <text x="772" y="848" class="s">gaps, imbalance</text>
+  <path d="M730,825 L760,825" class="ln"/>
+
+  <rect x="960" y="770" width="230" height="110" rx="8" class="cloud todo"/>
+  <text x="972" y="794" class="t">AutoScientist</text>
+  <text x="972" y="814" class="s">SFT + LoRA on Qwen3.5-2B</text>
+  <text x="972" y="831" class="s">run 1 → error analysis</text>
+  <text x="972" y="848" class="s">→ patch data → run 2</text>
+  <text x="972" y="868" class="x">win rate vs base</text>
+  <path d="M930,825 L960,825" class="ln"/>
+
+  <rect x="1220" y="770" width="240" height="110" rx="8" class="code todo"/>
+  <text x="1232" y="794" class="t">Export</text>
+  <text x="1232" y="814" class="s">download LoRA adapter</text>
+  <text x="1232" y="831" class="s">merge with base model</text>
+  <text x="1232" y="848" class="s">quantize → Q4 GGUF</text>
+  <path d="M1190,825 L1220,825" class="ln"/>
+  <path d="M1340,770 L1340,740 L820,740 L820,697 L800,697" class="ln"/>
+  <text x="1150" y="736" class="x">GGUF file loaded by llama-server</text>
+
+  <rect x="40" y="905" width="420" height="120" rx="8" class="code"/>
+  <text x="52" y="929" class="t">Frozen test set + evaluation ✓</text>
+  <text x="52" y="949" class="s">300 synthetic (id · ood · adversarial · clean) + 50 hand-written</text>
+  <text x="52" y="966" class="s">never trained on, never uploaded · SHA-256 manifest</text>
+  <text x="52" y="983" class="s">metrics: macro-F1 · critical leak rate · clean false positives</text>
+  <text x="52" y="1003" class="x">evaluate.py · metrics.py · regex baseline: F1 0.443, CLR 13.1%</text>
+
+  <rect x="490" y="905" width="560" height="120" rx="8" class="user"/>
+  <text x="502" y="929" class="t">Results table — 6 rows (what judges compare)</text>
+  <text x="502" y="949" class="s">Presidio · regex-only · base 0-shot · base + regex</text>
+  <text x="502" y="966" class="s">fine-tuned · fine-tuned + regex (Q4, the shipped system)</text>
+  <text x="502" y="986" class="s">+ laptop telemetry (RAM, seconds per 200 words)</text>
+  <text x="502" y="1006" class="x">only numbers we measured · honesty log in results/CHANGELOG.md</text>
+  <path d="M460,965 L490,965" class="ln"/>
+  <path d="M1340,880 L1340,895 L1000,895 L1000,905" class="ln"/>
+
+  <rect x="1080" y="905" width="380" height="120" rx="8" class="cloud todo"/>
+  <text x="1092" y="929" class="t">Release (submission)</text>
+  <text x="1092" y="949" class="s">Hugging Face + Kaggle: LoRA, merged, GGUF</text>
+  <text x="1092" y="966" class="s">model card · GitHub repo · demo video</text>
+  <text x="1092" y="986" class="s">submit by Dec 17, 18:00 IST</text>
+  <path d="M1050,965 L1080,965" class="ln"/>
+</svg>

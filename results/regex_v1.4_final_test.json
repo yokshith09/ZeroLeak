@@ -1,0 +1,130 @@
+{
+  "system": "regex",
+  "date": "2026-12-13 17:35",
+  "splits": {
+    "test_adversarial": {
+      "macro_f1": 0.512,
+      "critical_leak_rate": 0.4583333333333333,
+      "clean_fp_rate": null,
+      "n_cases": 60
+    },
+    "test_clean": {
+      "macro_f1": 0.0,
+      "critical_leak_rate": null,
+      "clean_fp_rate": 0.0,
+      "n_cases": 60
+    },
+    "test_id": {
+      "macro_f1": 0.490299823633157,
+      "critical_leak_rate": 0.08943089430894309,
+      "clean_fp_rate": 0.0,
+      "n_cases": 100
+    },
+    "test_ood": {
+      "macro_f1": 0.46153846153846156,
+      "critical_leak_rate": 0.0,
+      "clean_fp_rate": null,
+      "n_cases": 80
+    }
+  },
+  "overall": {
+    "macro_f1": 0.4540531425405314,
+    "critical_leak_rate": 0.13147410358565736,
+    "clean_fp_rate": 0.0,
+    "n_cases": 300,
+    "per_type": {
+      "ADDRESS": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 27
+      },
+      "API_SECRET": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 27
+      },
+      "CREDENTIAL": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 38
+      },
+      "EMAIL": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 39
+      },
+      "FINANCIAL_AMT": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 27
+      },
+      "FINANCIAL_ID": {
+        "p": 1.0,
+        "r": 0.8513513513513513,
+        "f1": 0.9197080291970803,
+        "n_gold": 74
+      },
+      "GOV_ID": {
+        "p": 1.0,
+        "r": 0.8035714285714286,
+        "f1": 0.8910891089108911,
+        "n_gold": 112
+      },
+      "INDIRECT_PII": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 16
+      },
+      "INTERNAL_NET": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 38
+      },
+      "MEDICAL_PHI": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 27
+      },
+      "ORG_PRIVATE": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 50
+      },
+      "PERSON": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 243
+      },
+      "PHONE": {
+        "p": 1.0,
+        "r": 1.0,
+        "f1": 1.0,
+        "n_gold": 35
+      },
+      "PRIVATE_DATE": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 38
+      },
+      "USERNAME": {
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0,
+        "n_gold": 11
+      }
+    }
+  },
+  "seconds_per_case": 0.0005,
+  "tag": "v1.4_final_test"
+}

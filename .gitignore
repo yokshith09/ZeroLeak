@@ -1,0 +1,22 @@
+.env
+*.env
+__pycache__/
+.pytest_cache/
+*.gguf
+*.safetensors
+runs/
+models/
+tools/
+data/adaption/
+data/raw/
+.anchor/
+
+# bulk synthetic training/eval data: full of secret-SHAPED (never real) strings by design,
+# which trips GitHub's secret scanner on every push. Released via Kaggle instead;
+# regeneratable with `python -m zeroleak.datagen`. See data/test/MANIFEST.md for sha256s.
+data/train/*.jsonl
+data/test/*.jsonl
+data/dev/*.jsonl
+data/check/*.jsonl
+data/handwritten/cases.txt
+data/handwritten/raw/
