@@ -2,7 +2,7 @@
 
 Offline privacy firewall for text you're about to paste into cloud AI. It masks personal data and secrets with reversible placeholders on your own machine, then restores the real values in the AI's reply.
 
-> Status: Day 1. The deterministic pipeline is done and tested (49 tests). The fine-tuned model (Stage 2) is in training. Without it, ZeroLeak runs in **regex-only** mode and will miss contextual PII such as names.
+> Status: Released (65 deterministic tests passing; run 3 LoRA merged into `zeroleak-run3-Q4_K_M.gguf` and compact `zeroleak-run3-IQ3_M-imatrix.gguf`). Without the local model, ZeroLeak runs in **regex-only** mode and will miss contextual PII such as names.
 
 ## Quick start
 ```
@@ -10,7 +10,7 @@ python -m pytest -q
 python -m zeroleak.cli protect --mode BALANCED < my_log.txt
 python -m zeroleak.cli demo            # protect → paste AI reply → restore
 ```
-With the local model: `--model-url http://127.0.0.1:8080` (llama-server, local only).
+With the local model: `--model-url http://127.0.0.1:8080` (local `llama-server` only — e.g. `llama-server -m models\zeroleak-run3-IQ3_M-imatrix.gguf --host 127.0.0.1 --port 8080 -c 4096 -ngl 99 --device Vulkan1 -np 1 -fa on` for the `894.9 MiB` compact build, or `zeroleak-run3-Q4_K_M.gguf` for the `1.32 GB` standard build).
 
 Data and evaluation:
 ```

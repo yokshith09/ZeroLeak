@@ -179,3 +179,17 @@ Brief: `docs/09-antigravity-brief-recall-precision.md`, from the hand-written se
 | GOV_ID (hand-written) | — | — | precision 0.52 → **1.00** |
 
 No regression anywhere; GOV_ID precision fix generalizes (pure relabeling, no leak-risk change). Two process notes: (1) a first implementation attempt regressed dev clean-FP (0→0.04) and frozen-test GOV_ID recall (1.0→0.91) via the same two bugs described above — caught by the standard dev+test re-check before anything was accepted, per this project's own validation discipline; (2) Antigravity CLI implemented both tasks from the brief but could not run its own validation in this environment (headless permission limits on shell commands) — validation, the regression catch, and both corrections were done in this session.
+
+## 2026-12-18 — Compact GGUF variant: `zeroleak-run3-IQ3_M-imatrix.gguf` (`894.9 MiB`, `-29.1%`)
+Goal: shrink `zeroleak-run3-Q4_K_M.gguf` (`1,261.7 MiB` / `1.32 GB`) without losing leak protection.
+- Built a 40-chunk importance matrix (`llama-imatrix`, `--parse-special`) from 300 shuffled rows of `data/train/run3_pc.jsonl` formatted with `runs/run3/chat_template.jinja` (zero test/dev data used).
+- Quantized `models/zeroleak-run3-f16.gguf` to `IQ3_M` with `--token-embedding-type q4_K` (shrinking the tied `token_embd.weight` from `397.85 MiB` `q6_K` to `272.81 MiB` `q4_K`) and `--prune-layers 24` (removing 15 unused `blk.24` NextN/MTP tensors, with `qwen35.attention.recurrent_layers` sliced `25 → 24` via `gguf-py`).
+- **Why we stopped at `IQ3_M` (`894.9 MiB`) instead of `IQ3_XS` (`799.7 MiB`, `q3_K` emb):** on `data/dev/` (`N=360`), raw `model_only` evaluation caught a quality cliff that regex hid in hybrid mode — `IQ3_M` scored `model_only macro-F1 = 0.949 / CLR = 0.0176`, whereas `IQ3_XS` dropped to `model_only macro-F1 = 0.860 / CLR = 0.1588`.
+
+| Variant (`model+regex`, STRICT) | Size | Dev (360) | Check clean (60) | Frozen test (300) | Hand-written (198) |
+|---|---|---|---|---|---|
+| `zeroleak-run3-Q4_K_M.gguf` (`run5_*_final`) | `1,261.7 MiB` | `0.975` / CLR `0` / FP `0` | FP `0/60` | `0.994` / `0/251` / FP `0/60` | `0.726` / `3/75` (4.0%) / FP `0/59` |
+| **`zeroleak-run3-IQ3_M-imatrix.gguf`** | **`894.9 MiB` (-29.1%)** | **`0.977`** / CLR `0` / FP `0` | FP `0/60` | `0.960` / **`0/251`** / FP `0/60` | `0.692` / **`3/75` (4.0%)** / FP `0/59` |
+
+- Result files: `results/model_regex_iq3m_{dev,check,test300,handwritten}.json` (measured on RTX 3050 6GB via `llama-server` `Vulkan1`, `0.61–1.19 s/case`).
+- **Tradeoff:** critical leak protection (`0/251` synthetic, `3/75` same non-bugs hand-written) and clean-text FP (`0/120` synthetic, `0/59` hand-written) are unchanged. The `macro-F1` drop (`0.994 → 0.960` synthetic, `0.726 → 0.692` hand-written) comes from `q4_K` tied embeddings mislabeling some `EMAIL` and `FINANCIAL_AMT` spans as `FINANCIAL_ID` (`CRITICAL` risk, so they remain masked). Both variants are kept in the release.

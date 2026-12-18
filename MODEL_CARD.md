@@ -26,7 +26,9 @@ policy filter, offset-based masking); it never runs alone in the released tool.
 
 - **Base model:** [`Qwen/Qwen3.5-2B`](https://huggingface.co/Qwen/Qwen3.5-2B) (Apache-2.0)
 - **Fine-tune method:** LoRA (r=16, α=32, all-linear modules), 3 epochs, via Adaption AutoScientist
-- **Released as:** a merged, quantized GGUF (`Q4_K_M`, ~1.3 GB) for CPU inference with `llama.cpp`
+- **Released as:** two merged, quantized GGUF builds for local `llama.cpp` inference, plus the LoRA adapter alone:
+  - `zeroleak-run3-Q4_K_M.gguf` (`1.32 GB` / `1,261.7 MiB`, standard quality)
+  - `zeroleak-run3-IQ3_M-imatrix.gguf` (`938 MB` / `894.9 MiB`, `-29.1%` compact variant using training-set `imatrix`, `q4_K` tied embeddings, and pruned unused `blk.24` NextN/MTP tensors)
 - **Task:** given a text chunk, return `{"spans":[{"text":..., "type":...}]}` — every
   private or secret span it can find, typed against a 15-type taxonomy
 - **License:** Apache-2.0 (inherited from the base model)
@@ -74,14 +76,14 @@ in STRICT policy mode (so the policy filter can't hide a miss) and
 character range). Scores are for the whole pipeline (model + regex + filters),
 not the model in isolation, since that is how ZeroLeak is actually run.
 
-### Frozen synthetic test set (300 cases, one-shot)
+### Frozen synthetic test set (300 cases + 60 fresh clean check cases, one-shot)
 
-| Metric | Value |
-|---|---|
-| macro-F1 | 0.994 |
-| Critical items leaked | **0 of 251** (95% upper bound ≈ 1.2%, rule of three) |
-| Clean texts wrongly masked | **0 of 120** |
-| By split | test_id 1.000 · test_ood 0.982 · test_adversarial 0.971 |
+| Variant | Size | macro-F1 | Critical items leaked | Clean texts wrongly masked |
+|---|---|---|---|---|
+| `zeroleak-run3-Q4_K_M.gguf` (standard) | `1.32 GB` (`1,261.7 MiB`) | **0.994** | **0 of 251** (95% upper bound ≈ 1.2%) | **0 of 120** |
+| `zeroleak-run3-IQ3_M-imatrix.gguf` (compact) | `938 MB` (`894.9 MiB`) | 0.960 | **0 of 251** (95% upper bound ≈ 1.2%) | **0 of 120** |
+
+`Q4_K_M` by split: `test_id 1.000 · test_ood 0.982 · test_adversarial 0.971` (updated to `0.993 / 1.000 / 0.960` in `model_regex_run5_test300_final.json` after the Dec 17 GOV_ID fix). `IQ3_M` by split: `test_id 0.973 · test_ood 0.929 · test_adversarial 0.991`. On `IQ3_M`, no critical items leaked; the `0.994 → 0.960` `macro-F1` difference comes solely from `q4_K` tied embeddings mislabeling some `EMAIL` (`r=0.487`) and `FINANCIAL_AMT` (`r=0.778`) spans as `FINANCIAL_ID` (`p=0.787`), which still masks them identically (`CRITICAL` risk wins in `merge()`).
 
 *One critical leak (a PAN whose label itself was written with spaces, `P A N`)
 was found on this set and fixed with one regex rule; this number is **after**
@@ -94,11 +96,10 @@ This is the only check written by a human without looking at the model's output,
 covering clean office text, chat exports, email, logs/`.env` files, medical
 notes, and Hindi/Telugu-English code-switched text.
 
-| Metric | Value |
-|---|---|
-| macro-F1 | 0.726 |
-| Critical items leaked | **3 of 75** (4.0%) — all 3 are not real leaks, see below |
-| Clean texts wrongly masked | 0 of 59 |
+| Variant | macro-F1 | Critical items leaked | Clean texts wrongly masked |
+|---|---|---|---|
+| `zeroleak-run3-Q4_K_M.gguf` (standard) | **0.726** | **3 of 75** (4.0%) — all 3 are not real leaks, see below | **0 of 59** |
+| `zeroleak-run3-IQ3_M-imatrix.gguf` (compact) | 0.692 | **3 of 75** (4.0%) — same 3 non-bugs | **0 of 59** |
 
 The number above is **after** two real bugs were found on this set and fixed
 (disclosed in `results/CHANGELOG.md`): a database-URI password containing a
@@ -157,8 +158,9 @@ have caused.
 
 ## Files
 
-- `zeroleak-run3-Q4_K_M.gguf` — merged, quantized model (CPU inference)
+- `zeroleak-run3-Q4_K_M.gguf` — merged, quantized model (`1.32 GB` / `1,261.7 MiB`, standard quality)
+- `zeroleak-run3-IQ3_M-imatrix.gguf` — compact `imatrix`-calibrated model (`938 MB` / `894.9 MiB`, `-29.1%` smaller, identical `0/251` critical leak rate)
 - `adapter_model.safetensors` + `adapter_config.json` — the LoRA adapter alone,
   for use with the unquantized base model
-- Full pipeline code, tests (63 passing), and eval scripts:
-  https://github.com/<fill-in>/zeroleak
+- Full pipeline code, tests (65 passing), and eval scripts:
+  https://github.com/yokshith09/ZeroLeak

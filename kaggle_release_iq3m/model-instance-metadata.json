@@ -1,0 +1,14 @@
+{
+  "ownerSlug": "yokshithkuchipudi",
+  "modelSlug": "zeroleak",
+  "instanceSlug": "run3-iq3_m-imatrix-gguf",
+  "framework": "gguf",
+  "overview": "Run 3 (compact): Qwen3.5-2B + LoRA merged and quantized to IQ3_M with a 40-chunk training-set imatrix, q4_K tied embeddings, and unused blk.24 NextN tensors pruned (~895 MiB / 938 MB, 29.1% smaller than Q4_K_M). Matches Q4_K_M critical leak protection (0/251 synthetic, 0/120 clean FP) with a small type-label tradeoff.",
+  "usage": "# Model Format\n\n`zeroleak-run3-IQ3_M-imatrix.gguf`: merged base + LoRA weights, imatrix-calibrated `IQ3_M` with `q4_K` tied embeddings and pruned unused `blk.24` NextN tensors (`938,358,016` bytes / `894.9 MiB`).\n\n# Model Usage\n\n```\nllama-server -m zeroleak-run3-IQ3_M-imatrix.gguf --host 127.0.0.1 --port 8080 -c 4096 -ngl 99 -np 1 -fa on\npython -m zeroleak.cli protect --model-url http://127.0.0.1:8080 --mode BALANCED < input.txt\n```\n\n# Evaluation (STRICT mode, model+regex)\n\n- Dev (360): macro-F1 0.977, critical leak 0.000, clean FP 0.000\n- Frozen synthetic test (300) + fresh clean check (60): macro-F1 0.960, critical leak 0/251, clean FP 0/120\n- Hand-written real-world check (198): macro-F1 0.692, critical leak 3/75 (4.0%, same 3 non-bugs as Q4_K_M), clean FP 0/59\n\nThe `macro-F1` difference vs. `run3-q4_k_m-gguf` (`0.994` -> `0.960` synthetic) comes from `q4_K` tied embeddings mislabeling some `EMAIL` and `FINANCIAL_AMT` spans as `FINANCIAL_ID`, which still masks them identically (`CRITICAL` risk).\n\nFull changelog: https://github.com/yokshith09/ZeroLeak/blob/main/results/CHANGELOG.md\n",
+  "licenseName": "Apache 2.0",
+  "fineTunable": false,
+  "trainingData": [],
+  "modelInstanceType": "ExternalVariant",
+  "baseModelInstanceInformation": null,
+  "externalBaseModelUrl": "https://huggingface.co/Qwen/Qwen3.5-2B"
+}
