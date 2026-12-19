@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroLeak — Offline privacy firewall for cloud AI</title>
+  <meta name="description" content="Detect personal data and secrets locally on your laptop, replace them with reversible placeholders before pasting into cloud AI, and restore real values in the reply.">
+  <meta property="og:title" content="ZeroLeak — Offline privacy firewall for cloud AI">
+  <meta property="og:description" content="Fine-tuned Qwen3.5-2B + deterministic regex & checksum rules. 0 of 251 critical items leaked on the frozen synthetic test set.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="ZeroLeak home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L4.5 5.6V11.8C4.5 16.4 7.7 20.5 12 21.8C16.3 20.5 19.5 16.4 19.5 11.8V5.6L12 2.5Z" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8.8 12.2L10.9 14.3L15.4 9.7" stroke="#346538" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>ZeroLeak</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#workflow">How it works</a>
+        <a href="#surfaces">Interfaces</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="https://huggingface.co/YOKSHITH/zeroleak" target="_blank" rel="noopener noreferrer">Models</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/yokshith09/ZeroLeak" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero + Live Playground -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-top">
+          <span class="badge badge-green">Apache-2.0 · Offline-first</span>
+          <h1>Keep secrets on your laptop before you prompt cloud AI.</h1>
+          <p class="lead">
+            ZeroLeak detects personal data and secrets locally, replaces them with reversible placeholders like <code>«PERSON_1»</code> before anything leaves your machine, and restores the real values in the AI reply.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/yokshith09/ZeroLeak" target="_blank" rel="noopener noreferrer">Get ZeroLeak on GitHub</a>
+            <a class="btn btn-secondary" href="https://huggingface.co/YOKSHITH/zeroleak" target="_blank" rel="noopener noreferrer">Download GGUF models</a>
+            <a class="btn btn-secondary" href="#benchmarks">View measured results</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>0 of 251</strong>
+              <span>Critical items leaked (synthetic test)</span>
+            </div>
+            <div class="metric-item">
+              <strong>0.994 / 0.960</strong>
+              <span>macro-F1 (Q4_K_M / IQ3_M)</span>
+            </div>
+            <div class="metric-item">
+              <strong>894.9 MiB</strong>
+              <span>Compact GGUF footprint (-29.1%)</span>
+            </div>
+            <div class="metric-item">
+              <strong>70 passing</strong>
+              <span>Deterministic &amp; service tests</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Faux OS Window Playground -->
+        <div class="window reveal" aria-label="Interactive masking preview">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="window-title">zeroleak-preview · browser-side demo (no network calls)</div>
+            <span class="badge badge-yellow">Preview: rules + sample spans</span>
+          </div>
+
+          <div class="playground-controls">
+            <div class="mode-group" role="group" aria-label="Policy mode">
+              <span style="font-size:12px;color:var(--muted);margin-right:4px">Mode:</span>
+              <button class="mode-btn" type="button" data-mode="STRICT" aria-pressed="false">STRICT</button>
+              <button class="mode-btn active" type="button" data-mode="BALANCED" aria-pressed="true">BALANCED</button>
+              <button class="mode-btn" type="button" data-mode="DEVELOPER" aria-pressed="false">DEVELOPER</button>
+            </div>
+            <div class="sample-group" role="group" aria-label="Sample inputs">
+              <button class="sample-btn" type="button" data-sample="email">Offer email</button>
+              <button class="sample-btn" type="button" data-sample="env">.env secrets</button>
+              <button class="sample-btn" type="button" data-sample="finance">Finance note</button>
+            </div>
+          </div>
+
+          <div class="playground-grid">
+            <div class="pane">
+              <div class="pane-label">
+                <label for="demoInput">Original text (synthetic sample)</label>
+              </div>
+              <textarea id="demoInput" class="demo-textarea" spellcheck="false"></textarea>
+            </div>
+            <div class="pane">
+              <div class="pane-label">
+                <span>Masked output sent to cloud AI</span>
+                <button class="btn btn-secondary btn-sm" id="copyMaskedBtn" type="button">Copy masked</button>
+              </div>
+              <div id="demoOutput" class="demo-output" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="restore-strip">
+            <strong style="color:var(--ink)">Local restore preview:</strong>
+            <div id="restorePreview" class="restore-preview"></div>
+          </div>
+
+          <div class="playground-footer">
+            <span id="demoStats">Ready.</span>
+            <span>The desktop app adds local <code>Qwen3.5-2B</code> to catch arbitrary names, medical notes, and indirect clues.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-driven workflow -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Two independent detectors behind a Python policy layer.</h2>
+          <p class="lead">
+            Once sensitive text is sent to a cloud AI, the leak has already happened. ZeroLeak intercepts text on your machine, runs deterministic rules and a fine-tuned local model independently, and restores replies from RAM.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-steps">
+            <article class="step-card active" data-step="0" tabindex="0">
+              <div class="step-num">01 / CHUNK</div>
+              <h3>Line-bounded splitting on device</h3>
+              <p>Long files and chat logs are split into 3,000-character chunks with 400-character overlap so IDs and names never break at boundaries.</p>
+            </article>
+            <article class="step-card" data-step="1" tabindex="0">
+              <div class="step-num">02 / DETECT</div>
+              <h3>Regex + checksums alongside Qwen3.5-2B</h3>
+              <p>Structured secrets (PAN, Aadhaar Verhoeff, Luhn cards, API keys, DB URIs) are caught deterministically. Contextual PII (names, orgs, medical notes) is caught by the local model.</p>
+            </article>
+            <article class="step-card" data-step="2" tabindex="0">
+              <div class="step-num">03 / VERIFY &amp; POLICY</div>
+              <h3>No blind model outputs, no hidden leaks</h3>
+              <p>Placeholders, env-var names, and loopback addresses are filtered out. Every span is matched to exact character offsets before policy modes run in Python.</p>
+            </article>
+            <article class="step-card" data-step="3" tabindex="0">
+              <div class="step-num">04 / MASK &amp; RESTORE</div>
+              <h3>Isolated in-RAM Vault with 30-minute TTL</h3>
+              <p>Values are swapped by character offset, never global string replace. Replies are restored locally with fuzzy token matching, and sessions can be shredded anytime.</p>
+            </article>
+          </div>
+
+          <div class="workflow-sticky">
+            <div class="stage-panel reveal">
+              <span id="stageBadge" class="badge badge-blue">Stage 0 · Chunker</span>
+              <h3 id="stageTitle">Input stays on your laptop</h3>
+              <p id="stageDesc" style="margin-top:8px;color:var(--muted);font-size:14.5px">
+                Long logs, contracts, and chats are split on line boundaries into 3,000-char chunks with 400-char overlap so no name or ID is sliced in half.
+              </p>
+              <pre id="stageCode">chunk_text(text, size=3000, overlap=400)
+// Runs locally inside zeroleak.service (127.0.0.1)
+// Zero external network calls</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User surfaces Bento -->
+    <section class="section" id="surfaces">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Built for everyday use</span>
+          <h2>One local engine, five ways to use it.</h2>
+          <p class="lead">
+            Most people do not want to pipe files through PowerShell. Every surface below talks to the same loopback-only <code>zeroleak.service</code> engine and warns loudly if the local model is offline.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-7 reveal">
+            <span class="badge badge-green">Recommended</span>
+            <h3 style="margin-top:12px">Local Web UI</h3>
+            <p>A clean browser page served directly on <code>127.0.0.1:8765</code> with full protection status banner, copy masked output, reply restore, and metadata-only session shred controls.</p>
+            <div class="code-line">python -m zeroleak.service --port 8765 --model models\zeroleak-run3-IQ3_M-imatrix.gguf</div>
+          </article>
+
+          <article class="card span-5 reveal">
+            <span class="badge badge-blue">Chromium MV3</span>
+            <h3 style="margin-top:12px">Chrome, Edge &amp; Brave extension</h3>
+            <p>Select text in any chat box or webpage, right-click to mask or restore per tab. Token stays in the background service worker, never in page-accessible scripts.</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <span class="badge badge-yellow">Windows</span>
+            <h3 style="margin-top:12px">Explorer right-click</h3>
+            <p>Adds "Mask with ZeroLeak" to plain-text files (<code>.txt .log .md .env .csv .json .yaml</code>) via per-user registry (no Admin). Saves a <code>.masked</code> copy beside the original.</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <span class="badge badge-blue">Clipboard</span>
+            <h3 style="margin-top:12px">Global hotkeys</h3>
+            <p>Copy text with <kbd>Ctrl</kbd>+<kbd>C</kbd>, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> to mask your clipboard with UTF-8 support, and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> after copying an AI reply to restore it.</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <span class="badge badge-green">Developers</span>
+            <h3 style="margin-top:12px">Python CLI &amp; fallback</h3>
+            <p>Pipe logs directly through <code>zeroleak.cli protect</code> or run interactive <code>demo</code>. Automatically falls back to regex-only with an explicit warning if the model is stopped.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Architecture</span>
+          <h2>End-to-end system flow and Stage 2 model internals.</h2>
+          <p class="lead">
+            ZeroLeak separates deterministic enforcement from learned detection so model mistakes or prompt injections cannot override checksum rules.
+          </p>
+        </div>
+
+        <div class="diagram-frame reveal">
+          <img src="assets/system-flow.svg" alt="ZeroLeak system architecture showing five local surfaces connected to zeroleak.service, parallel rules and local AI stages, and an isolated in-RAM Vault before cloud AI." width="1080" height="420" loading="lazy">
+        </div>
+        <p class="diagram-caption">All detection, filtering, offset masking, and restoration run inside <code>127.0.0.1</code>. Raw input values are never logged or written to disk.</p>
+
+        <div class="diagram-frame reveal" style="margin-top:24px">
+          <img src="assets/model-diagram.svg" alt="Qwen3.5-2B plus LoRA architecture diagram showing tied embeddings, 24 active decoder layers, JSON grammar decoding, and IQ3_M imatrix optimization." width="1080" height="280" loading="lazy">
+        </div>
+
+        <div class="arch-grid">
+          <div class="card reveal">
+            <h3>Q4_K_M standard build</h3>
+            <p><strong>1.32 GB (1,261.7 MiB)</strong> — full label accuracy (<code>macro-F1 0.994</code> synthetic, <code>0.726</code> hand-written). Best choice when disk and RAM allow.</p>
+          </div>
+          <div class="card reveal">
+            <h3>IQ3_M compact build</h3>
+            <p><strong>894.9 MiB (-29.1%)</strong> — 40-chunk training <code>imatrix</code>, <code>q4_K</code> tied embeddings, and 15 unused <code>blk.24</code> tensors pruned. Identical <code>0/251</code> critical leak rate.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Planned v2 encoder track</h3>
+            <p><strong>~278 MB INT8 ONNX</strong> — prototype BIO converter and trainer scripts already in <code>scripts/</code> for faster CPU inference and broader language support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmarks -->
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Measured evaluation</span>
+          <h2>Honest numbers across synthetic and hand-written checks.</h2>
+          <p class="lead">
+            Every figure below is computed in <code>STRICT</code> mode (so policy filtering cannot hide a miss) with containment matching, backed by committed result files in <code>results/</code>.
+          </p>
+        </div>
+
+        <div class="diagram-frame reveal">
+          <img src="assets/benchmark-chart.svg" alt="Benchmark chart comparing Regex only, Base Qwen3.5-2B, Run 3 IQ3_M, and Run 3 Q4_K_M across macro-F1, critical leak rate, and model size." width="1040" height="310" loading="lazy">
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>System / Build</th>
+                <th>Size</th>
+                <th>Synthetic (300 + 60 clean)</th>
+                <th>Hand-written check (198)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Regex only (v1.4)</td>
+                <td class="mono">&lt; 1 ms</td>
+                <td class="mono">F1 0.454 · 33/251 leaked · 0/60 FP</td>
+                <td class="mono">—</td>
+              </tr>
+              <tr>
+                <td>Base Qwen3.5-2B + regex</td>
+                <td class="mono">1.32 GB</td>
+                <td class="mono">F1 0.480 · 9.2% leaked · 56/60 FP</td>
+                <td class="mono">—</td>
+              </tr>
+              <tr>
+                <td><strong>Run 3 Q4_K_M + regex</strong></td>
+                <td class="mono">1.32 GB</td>
+                <td class="mono"><strong>F1 0.994 · 0/251 leaked · 0/120 FP</strong></td>
+                <td class="mono"><strong>F1 0.726 · 3/75 (non-bugs) · 0/59 FP</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Run 3 IQ3_M + regex</strong></td>
+                <td class="mono">894.9 MiB</td>
+                <td class="mono">F1 0.960 · <strong>0/251 leaked · 0/120 FP</strong></td>
+                <td class="mono">F1 0.692 · <strong>3/75 (non-bugs) · 0/59 FP</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="honesty-note reveal">
+          <strong>Disclosure:</strong> Synthetic numbers are after disclosed regex and post-processing fixes documented in <code>results/CHANGELOG.md</code>. The 3 of 75 misses on the hand-written check are not real leaks (a card already redacted with <code>XXXX</code>, a fabricated 20-char <code>ghp_</code> token, and a key literally containing <code>"fake"</code>). Real-world <code>macro-F1</code> is lower than synthetic, driven mostly by unseen <code>INDIRECT_PII</code>, <code>MEDICAL_PHI</code>, <code>ORG_PRIVATE</code>, <code>USERNAME</code>, and written <code>PRIVATE_DATE</code> formats. ZeroLeak lowers risk and does not replace human review for regulated documents.
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Open-core &amp; planned tiers</span>
+          <h2>Zero per-user inference cost means local protection stays free.</h2>
+          <p class="lead">
+            Today, ZeroLeak is open source under Apache-2.0. Paid tiers below are planned packaging options for teams and regulated workflows (not yet sold).
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card reveal">
+            <span class="badge badge-green">Available now</span>
+            <h3 style="margin-top:12px">Open-Core</h3>
+            <div class="price-val">$0</div>
+            <div class="price-sub">Apache-2.0 · Free forever</div>
+            <ul class="feature-list">
+              <li>Q4_K_M and IQ3_M GGUF builds</li>
+              <li>Web UI, Explorer menu, hotkeys, MV3 extension</li>
+              <li>STRICT, BALANCED, and DEVELOPER policies</li>
+              <li>100% offline processing on your PC</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="badge badge-blue">Planned</span>
+            <h3 style="margin-top:12px">Pro Desktop</h3>
+            <div class="price-val">$5–9</div>
+            <div class="price-sub">Per month, or one-time desktop license</div>
+            <ul class="feature-list">
+              <li>Signed auto-updating installer &amp; tray icon</li>
+              <li>PDF, DOCX, and image OCR masking</li>
+              <li>Custom regex and entity dictionaries</li>
+              <li>Local metadata-only audit log</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="badge badge-yellow">Planned</span>
+            <h3 style="margin-top:12px">Team &amp; Regulated</h3>
+            <div class="price-val">$8–15</div>
+            <div class="price-sub">Per seat / month (custom for enterprise)</div>
+            <ul class="feature-list">
+              <li>Centralized org policies and MSI rollout</li>
+              <li>Custom domain fine-tuning</li>
+              <li>Compliance count reports (no raw PII)</li>
+              <li>DPDP / HIPAA / SOC2 support workflows</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Practical details and honest limits.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Does ZeroLeak ever send my text to a server?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p>No. Both <code>zeroleak.service</code> and <code>llama-server --no-webui</code> bind strictly to <code>127.0.0.1</code> with per-boot token authentication, strict <code>Host</code>/<code>Origin</code> checks, and no disk logging of input text.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>What happens if the local AI model is stopped?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p>ZeroLeak falls back to deterministic regex and checksum rules so structured secrets and IDs are still masked, and shows an explicit warning banner explaining that names and indirect contextual clues may be missed.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Does it handle PDFs, DOCX files, or Aadhaar/PAN image scans?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p>Not in v1. ZeroLeak processes plain text (<code>.txt .log .md .env .csv .json .yaml</code>), clipboard selections, and browser text inputs. Binary document parsing and OCR are on the roadmap.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Can I use it on a laptop without a dedicated GPU?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p>Yes. Omit <code>--device Vulkan1</code> to run on CPU. The standard <code>Q4_K_M</code> model runs around 1.1 s per message on a Ryzen 7 7735HS laptop CPU, and the compact <code>IQ3_M</code> build lowers disk size to 894.9 MiB. A planned ~278 MB INT8 ONNX encoder will further cut CPU memory and latency.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Why is the model card honest about 0.726 on hand-written text?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p>Real writing is messier than synthetic generators. Publishing both the frozen synthetic score (<code>0.994</code>) and the unseen hand-written real-world check (<code>0.726</code>) tells users exactly where ZeroLeak is strong and where human review still matters.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink)">ZeroLeak</strong>
+        <p style="margin-top:6px;max-width:380px">Offline privacy firewall for cloud AI. Built for the Adaptive Intelligence Challenge (Adaption × HackCulture). Apache-2.0 licensed.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/yokshith09/ZeroLeak" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://huggingface.co/YOKSHITH/zeroleak" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        <a href="https://www.kaggle.com/models/yokshithkuchipudi/zeroleak" target="_blank" rel="noopener noreferrer">Kaggle</a>
+        <a href="https://github.com/yokshith09/ZeroLeak/blob/main/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">Model Card</a>
+        <a href="https://github.com/yokshith09/ZeroLeak/blob/main/results/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="demo-rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

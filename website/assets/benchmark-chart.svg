@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 310" width="1040" height="310" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif">
+  <rect width="1040" height="310" rx="12" fill="#FFFFFF" stroke="#EAEAEA" stroke-width="1.5"/>
+
+  <!-- Left: Synthetic F1 -->
+  <text x="34" y="40" fill="#111111" font-size="14" font-weight="700">Synthetic Test macro-F1 (300 cases + 60 clean check)</text>
+  <line x1="210" y1="64" x2="210" y2="236" stroke="#EAEAEA" stroke-width="1.5"/>
+  <line x1="360" y1="64" x2="360" y2="236" stroke="#F0EFEA" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="510" y1="64" x2="510" y2="236" stroke="#EAEAEA" stroke-width="1.5"/>
+  <text x="206" y="256" fill="#787774" font-size="10.5">0.0</text>
+  <text x="351" y="256" fill="#787774" font-size="10.5">0.5</text>
+  <text x="498" y="256" fill="#787774" font-size="10.5">1.0</text>
+
+  <text x="34" y="92" fill="#6F6E69" font-size="12">Regex only (v1.4)</text>
+  <rect x="210" y="74" width="136.2" height="24" rx="4" fill="#E5E4DF"/>
+  <text x="354" y="91" fill="#2F3437" font-size="11.5" font-weight="600">0.454</text>
+
+  <text x="34" y="132" fill="#6F6E69" font-size="12">Base Qwen3.5-2B</text>
+  <rect x="210" y="114" width="144.0" height="24" rx="4" fill="#CFCEC8"/>
+  <text x="362" y="131" fill="#2F3437" font-size="11.5" font-weight="600">0.480</text>
+
+  <text x="34" y="172" fill="#111111" font-size="12" font-weight="600">Run 3 IQ3_M (895 MiB)</text>
+  <rect x="210" y="154" width="288.0" height="24" rx="4" fill="#4E8354"/>
+  <text x="454" y="171" fill="#FFFFFF" font-size="11.5" font-weight="700">0.960</text>
+
+  <text x="34" y="212" fill="#111111" font-size="12" font-weight="700">Run 3 Q4_K_M (1.32 GB)</text>
+  <rect x="210" y="194" width="298.2" height="24" rx="4" fill="#111111"/>
+  <text x="462" y="211" fill="#FFFFFF" font-size="11.5" font-weight="700">0.994</text>
+
+  <text x="34" y="282" fill="#787774" font-size="10.5">Hand-written real-world check (198 cases): Q4_K_M 0.726 • IQ3_M 0.692 • 0 of 59 clean false positives</text>
+
+  <!-- Divider -->
+  <line x1="560" y1="30" x2="560" y2="280" stroke="#EAEAEA" stroke-width="1"/>
+
+  <!-- Right Top: Critical leaks -->
+  <text x="588" y="40" fill="#111111" font-size="14" font-weight="700">Critical Items Leaked (N = 251)</text>
+  <text x="588" y="74" fill="#6F6E69" font-size="12">Regex only</text>
+  <rect x="720" y="59" width="160" height="18" rx="4" fill="#FDEBEC" stroke="#E5B7BA"/>
+  <text x="890" y="73" fill="#9F2F2D" font-size="11.5" font-weight="700">13.1% (33)</text>
+
+  <text x="588" y="102" fill="#6F6E69" font-size="12">Base Qwen3.5-2B</text>
+  <rect x="720" y="87" width="112" height="18" rx="4" fill="#FBF3DB" stroke="#E9D8A6"/>
+  <text x="842" y="101" fill="#956400" font-size="11.5" font-weight="700">9.2%</text>
+
+  <text x="588" y="130" fill="#111111" font-size="12" font-weight="700">Q4_K_M &amp; IQ3_M</text>
+  <rect x="720" y="115" width="4" height="18" rx="2" fill="#346538"/>
+  <text x="734" y="129" fill="#346538" font-size="11.5" font-weight="700">0 of 251 leaked (0/120 clean FP)</text>
+
+  <!-- Right Bottom: Disk Size -->
+  <line x1="588" y1="158" x2="1008" y2="158" stroke="#EAEAEA" stroke-width="1"/>
+  <text x="588" y="186" fill="#111111" font-size="14" font-weight="700">Model Weight Size on Disk</text>
+
+  <text x="588" y="218" fill="#6F6E69" font-size="12">FP16 merged</text>
+  <rect x="720" y="203" width="218" height="18" rx="4" fill="#E5E4DF"/>
+  <text x="946" y="217" fill="#2F3437" font-size="11">3.71 GiB</text>
+
+  <text x="588" y="246" fill="#6F6E69" font-size="12">Q4_K_M (std)</text>
+  <rect x="720" y="231" width="76" height="18" rx="4" fill="#111111"/>
+  <text x="804" y="245" fill="#111111" font-size="11" font-weight="600">1.32 GB</text>
+
+  <text x="588" y="274" fill="#346538" font-size="12" font-weight="700">IQ3_M (compact)</text>
+  <rect x="720" y="259" width="52" height="18" rx="4" fill="#4E8354"/>
+  <text x="780" y="273" fill="#346538" font-size="11" font-weight="700">894.9 MiB (-29.1%)</text>
+</svg>

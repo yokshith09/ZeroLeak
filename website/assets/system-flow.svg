@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif">
+  <rect width="1080" height="420" rx="12" fill="#FFFFFF" stroke="#EAEAEA" stroke-width="1.5"/>
+
+  <!-- Local Boundary -->
+  <rect x="28" y="28" width="760" height="364" rx="10" fill="#FBFBFA" stroke="#D4D3CE" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="48" y="54" fill="#6F6E69" font-size="11" font-weight="600" letter-spacing="0.08em">YOUR LAPTOP (127.0.0.1 ONLY)</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2F3437"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6C9F"/>
+    </marker>
+  </defs>
+
+  <!-- Surfaces -->
+  <g font-size="12" fill="#111111">
+    <rect x="48" y="80" width="166" height="46" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+    <text x="64" y="107" font-weight="600">Local Web UI</text>
+
+    <rect x="48" y="138" width="166" height="46" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+    <text x="64" y="165" font-weight="600">Chrome / Edge / Brave</text>
+
+    <rect x="48" y="196" width="166" height="46" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+    <text x="64" y="223" font-weight="600">Explorer Right-Click</text>
+
+    <rect x="48" y="254" width="166" height="46" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+    <text x="64" y="281" font-weight="600">Global Hotkeys</text>
+
+    <rect x="48" y="312" width="166" height="46" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+    <text x="64" y="339" font-weight="600">Python CLI</text>
+  </g>
+
+  <!-- Lines to Core -->
+  <path d="M214 103 L258 200" stroke="#2F3437" stroke-width="1.2" fill="none" marker-end="url(#ar)"/>
+  <path d="M214 161 L258 210" stroke="#2F3437" stroke-width="1.2" fill="none" marker-end="url(#ar)"/>
+  <path d="M214 219 L258 219" stroke="#2F3437" stroke-width="1.2" fill="none" marker-end="url(#ar)"/>
+  <path d="M214 277 L258 228" stroke="#2F3437" stroke-width="1.2" fill="none" marker-end="url(#ar)"/>
+  <path d="M214 335 L258 238" stroke="#2F3437" stroke-width="1.2" fill="none" marker-end="url(#ar)"/>
+
+  <!-- Core Box -->
+  <rect x="262" y="78" width="320" height="282" rx="10" fill="#FFFFFF" stroke="#2F3437" stroke-width="1.2"/>
+  <rect x="262" y="78" width="320" height="34" rx="9" fill="#111111"/>
+  <text x="278" y="99" fill="#FFFFFF" font-size="11.5" font-weight="600" letter-spacing="0.04em">zeroleak.service — Token Auth &amp; Session Locks</text>
+
+  <!-- Stage 0 -->
+  <rect x="280" y="128" width="284" height="40" rx="6" fill="#F7F6F3" stroke="#EAEAEA"/>
+  <text x="294" y="152" fill="#111111" font-size="11.5" font-weight="600">Stage 0 — Line-Bounded Chunker (3,000 chars)</text>
+
+  <!-- Stage 1 & 2 -->
+  <line x1="350" y1="168" x2="350" y2="188" stroke="#2F3437" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="494" y1="168" x2="494" y2="188" stroke="#2F3437" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <rect x="280" y="190" width="136" height="72" rx="6" fill="#EDF3EC" stroke="#C6DAC4"/>
+  <text x="292" y="212" fill="#346538" font-size="11.5" font-weight="700">Stage 1: Rules</text>
+  <text x="292" y="229" fill="#346538" font-size="10.2">Regex + Verhoeff</text>
+  <text x="292" y="244" fill="#346538" font-size="10.2">Luhn, keys, URIs</text>
+
+  <rect x="428" y="190" width="136" height="72" rx="6" fill="#E1F3FE" stroke="#B6DBF4"/>
+  <text x="440" y="212" fill="#1F6C9F" font-size="11.5" font-weight="700">Stage 2: Local AI</text>
+  <text x="440" y="229" fill="#1F6C9F" font-size="10.2">Qwen3.5-2B LoRA</text>
+  <text x="440" y="244" fill="#1F6C9F" font-size="10.2">Names, orgs, PHI</text>
+
+  <!-- Merge -->
+  <line x1="350" y1="262" x2="386" y2="282" stroke="#2F3437" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="494" y1="262" x2="458" y2="282" stroke="#2F3437" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <!-- Stage 3 -->
+  <rect x="280" y="284" width="284" height="44" rx="6" fill="#FBF3DB" stroke="#E9D8A6"/>
+  <text x="294" y="303" fill="#956400" font-size="11.2" font-weight="700">Stage 3 — Filter, Verify &amp; Policy Mode</text>
+  <text x="294" y="319" fill="#956400" font-size="10">STRICT • BALANCED • DEVELOPER (in Python)</text>
+
+  <text x="280" y="347" fill="#787774" font-size="10">If model offline: explicit rules-only warning banner</text>
+
+  <!-- Stage 4 & Vault -->
+  <rect x="614" y="110" width="154" height="98" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+  <text x="628" y="135" fill="#111111" font-size="11.5" font-weight="700">Stage 4 — Masker</text>
+  <text x="628" y="153" fill="#787774" font-size="10">Offset replacement</text>
+  <rect x="628" y="164" width="126" height="28" rx="5" fill="#EDF3EC"/>
+  <text x="640" y="182" fill="#346538" font-size="11" font-family="ui-monospace, SFMono-Regular, monospace">«PERSON_1»</text>
+
+  <rect x="614" y="232" width="154" height="104" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+  <text x="628" y="257" fill="#111111" font-size="11.5" font-weight="700">In-RAM Vault</text>
+  <text x="628" y="275" fill="#787774" font-size="10">Per-session isolated</text>
+  <text x="628" y="292" fill="#787774" font-size="10">30-min TTL expiry</text>
+  <text x="628" y="309" fill="#787774" font-size="10">Fuzzy restore • Shred</text>
+
+  <path d="M564 306 L596 306 L596 158 L612 158" stroke="#2F3437" stroke-width="1.3" fill="none" marker-end="url(#ar)"/>
+  <path d="M691 208 L691 230" stroke="#1F6C9F" stroke-width="1.3" marker-end="url(#ab)" marker-start="url(#ab)"/>
+
+  <!-- Cloud AI -->
+  <rect x="826" y="128" width="222" height="184" rx="10" fill="#F7F6F3" stroke="#D4D3CE" stroke-width="1.3"/>
+  <text x="846" y="162" fill="#111111" font-size="15" font-weight="700">Cloud AI Service</text>
+  <text x="846" y="182" fill="#787774" font-size="11">ChatGPT • Claude • Gemini</text>
+  <rect x="846" y="200" width="182" height="48" rx="6" fill="#FFFFFF" stroke="#EAEAEA"/>
+  <text x="858" y="220" fill="#787774" font-size="10">Receives placeholders only</text>
+  <text x="858" y="237" fill="#346538" font-size="10.5" font-family="ui-monospace, SFMono-Regular, monospace">«EMAIL_1» «GOV_ID_1»</text>
+  <text x="846" y="276" fill="#787774" font-size="10.2">Raw names, IDs, and keys</text>
+  <text x="846" y="292" fill="#787774" font-size="10.2">never leave your machine.</text>
+
+  <path d="M768 160 L824 160" stroke="#2F3437" stroke-width="1.4" marker-end="url(#ar)"/>
+  <text x="774" y="150" fill="#2F3437" font-size="9.5" font-weight="600">masked</text>
+  <path d="M824 282 L770 282" stroke="#1F6C9F" stroke-width="1.4" marker-end="url(#ab)"/>
+  <text x="778" y="272" fill="#1F6C9F" font-size="9.5" font-weight="600">reply</text>
+</svg>
