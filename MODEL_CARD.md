@@ -14,7 +14,7 @@ language:
 pipeline_tag: text-generation
 ---
 
-# ZeroLeak — Model Card
+# ZeroLeak - Model Card
 
 **ZeroLeak** finds personal data and secrets in text and masks them with reversible
 placeholders (`«PERSON_1»`) *before* that text reaches a cloud AI, then restores the
