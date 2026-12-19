@@ -47,8 +47,8 @@ window.ZeroLeakDemo = (() => {
     ["INTERNAL_NET", /\b(?:[a-z0-9-]+\.)+(?:internal|local|lan|corp|intranet)\b/gi],
     ["FINANCIAL_AMT", /₹\s?\d[\d,]*(?:\.\d{1,2})?/g],
     ["PRIVATE_DATE", /\b\d{2}\/\d{2}\/\d{4}\b/g],
-    ["CREDENTIAL", /\b(?:pass(?:word|wd)?|pwd|secret|token)\s*[:=]\s*([^\s"',;]+)/gi, 1],
-    ["USERNAME", /\b(?:db_user|username|user)\s*[:=]\s*([^\s"',;]+)/gi, 1]
+    ["CREDENTIAL", /\b(?:\w*_)?(?:pass(?:word|wd)?|pwd|secret|token)\s*[:=]\s*([^\s"',;]+)/gi, 1],
+    ["USERNAME", /\b(?:\w*_)?(?:user(?:name)?)\s*[:=]\s*([^\s"',;]+)/gi, 1]
   ];
 
   // Contextual phrases only present in the built-in samples, standing in for Stage 2 Qwen3.5-2B locally.
