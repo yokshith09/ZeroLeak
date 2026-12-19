@@ -38,16 +38,16 @@ TOKEN_FILE = STATE_DIR / "token"
 PORT_FILE = STATE_DIR / "port"
 
 
-def write_restricted_token(path: Path = TOKEN_FILE) -> str:
-    """Create a random per-boot token and write it under user-scoped state dir."""
+def write_restricted_token(path: Path = TOKEN_FILE, token: str | None = None) -> str:
+    """Write a random per-boot token under user-scoped state dir."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    token = secrets.token_urlsafe(32)
-    path.write_text(token, encoding="utf-8")
+    tok = token or secrets.token_urlsafe(32)
+    path.write_text(tok, encoding="utf-8")
     try:
         os.chmod(path, 0o600)
     except OSError:
         pass
-    return token
+    return tok
 
 
 def _assign_windows_job_object(proc: subprocess.Popen) -> int | None:
@@ -509,10 +509,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--regex-only", action="store_true", help="disable model calls completely")
     a = ap.parse_args(argv)
 
-    token = write_restricted_token()
-    PORT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    PORT_FILE.write_text(str(a.port), encoding="utf-8")
-
+    token = secrets.token_urlsafe(32)
     llama = None if a.regex_only else LlamaManager(
         model_url=a.model_url,
         model_path=a.model,
@@ -520,7 +517,20 @@ def main(argv: list[str] | None = None) -> None:
         idle_seconds=a.idle_seconds,
     )
     app = ZeroLeakApp(token=token, llama=llama, allowed_extension_origins=set(a.allow_extension_origin))
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(app, a.port))
+
+    class _ExclusiveHTTPServer(ThreadingHTTPServer):
+        allow_reuse_address = False
+
+    try:
+        srv = _ExclusiveHTTPServer(("127.0.0.1", a.port), make_handler(app, a.port))
+    except OSError as exc:
+        print(f"ZeroLeak service could not bind 127.0.0.1:{a.port} ({exc}). Stop the existing instance first.", file=sys.stderr)
+        sys.exit(1)
+
+    # Write token/port only after bind succeeds so a duplicate start never breaks the live service.
+    write_restricted_token(TOKEN_FILE, token=token)
+    PORT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    PORT_FILE.write_text(str(a.port), encoding="utf-8")
     print(f"ZeroLeak service listening on http://127.0.0.1:{a.port}", flush=True)
     print(f"Token saved to {TOKEN_FILE}", flush=True)
     try:
