@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" width="1040" height="410" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="1040" height="410" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-size="21" font-weight="700">ZeroLeak Measured Benchmarks &amp; Model Footprint</text>
+  <text x="36" y="64" fill="#94a3b8" font-size="12.5">STRICT mode • Frozen 300-case synthetic test (+60 clean check) &amp; 198-case hand-written real-world check</text>
+
+  <!-- Left Panel: macro-F1 -->
+  <rect x="32" y="88" width="520" height="286" rx="12" fill="#172033" stroke="#334155"/>
+  <text x="54" y="118" fill="#e2e8f0" font-size="14" font-weight="700">Detection macro-F1 (Synthetic 300 + 60 clean)</text>
+
+  <!-- Gridlines -->
+  <line x1="210" y1="140" x2="210" y2="332" stroke="#334155" stroke-width="1"/>
+  <line x1="360" y1="140" x2="360" y2="332" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="510" y1="140" x2="510" y2="332" stroke="#334155" stroke-width="1"/>
+  <text x="206" y="349" fill="#64748b" font-size="10.5">0.0</text>
+  <text x="351" y="349" fill="#64748b" font-size="10.5">0.5</text>
+  <text x="498" y="349" fill="#64748b" font-size="10.5">1.0</text>
+
+  <!-- Bars (max width = 300px = 1.0) -->
+  <text x="54" y="168" fill="#cbd5e1" font-size="12.5">Regex only (v1.4)</text>
+  <rect x="210" y="150" width="136.2" height="26" rx="5" fill="#475569"/>
+  <text x="354" y="168" fill="#cbd5e1" font-size="12" font-weight="700">0.454</text>
+
+  <text x="54" y="212" fill="#cbd5e1" font-size="12.5">Base Qwen3.5-2B</text>
+  <rect x="210" y="194" width="144.0" height="26" rx="5" fill="#64748b"/>
+  <text x="362" y="212" fill="#cbd5e1" font-size="12" font-weight="700">0.480</text>
+
+  <text x="54" y="256" fill="#e2e8f0" font-size="12.5" font-weight="600">Run 3 IQ3_M (895 MiB)</text>
+  <rect x="210" y="238" width="288.0" height="26" rx="5" fill="#0d9488"/>
+  <text x="444" y="256" fill="#ffffff" font-size="12" font-weight="700">0.960</text>
+
+  <text x="54" y="300" fill="#f8fafc" font-size="12.5" font-weight="700">Run 3 Q4_K_M (1.32 GB)</text>
+  <rect x="210" y="282" width="298.2" height="26" rx="5" fill="#14b8a6"/>
+  <text x="454" y="300" fill="#042f2e" font-size="12" font-weight="700">0.994</text>
+
+  <text x="54" y="365" fill="#94a3b8" font-size="10.5">Hand-written real-world check (198): Q4_K_M 0.726 • IQ3_M 0.692 • 0/59 clean FPs</text>
+
+  <!-- Right Panel: Critical Leaks & Model Size -->
+  <rect x="572" y="88" width="436" height="134" rx="12" fill="#172033" stroke="#334155"/>
+  <text x="594" y="118" fill="#e2e8f0" font-size="14" font-weight="700">Critical Items Leaked (N = 251, lower is better)</text>
+
+  <text x="594" y="149" fill="#cbd5e1" font-size="12">Regex only</text>
+  <rect x="724" y="135" width="180" height="18" rx="4" fill="#ef4444"/>
+  <text x="912" y="149" fill="#fca5a5" font-size="11.5" font-weight="700">13.1% (33/251)</text>
+
+  <text x="594" y="176" fill="#cbd5e1" font-size="12">Base Qwen3.5-2B</text>
+  <rect x="724" y="162" width="126" height="18" rx="4" fill="#f59e0b"/>
+  <text x="858" y="176" fill="#fde68a" font-size="11.5" font-weight="700">9.2%</text>
+
+  <text x="594" y="203" fill="#5eead4" font-size="12" font-weight="700">Q4_K_M &amp; IQ3_M</text>
+  <rect x="724" y="189" width="4" height="18" rx="2" fill="#14b8a6"/>
+  <text x="736" y="203" fill="#5eead4" font-size="11.5" font-weight="700">0 of 251 leaked (0/120 clean FP)</text>
+
+  <!-- Bottom Right: Model Size -->
+  <rect x="572" y="236" width="436" height="138" rx="12" fill="#172033" stroke="#334155"/>
+  <text x="594" y="266" fill="#e2e8f0" font-size="14" font-weight="700">GGUF Model File Size (local disk)</text>
+
+  <text x="594" y="298" fill="#cbd5e1" font-size="12">FP16 merged</text>
+  <rect x="708" y="284" width="218" height="18" rx="4" fill="#475569"/>
+  <text x="934" y="298" fill="#cbd5e1" font-size="11.5">3.71 GiB</text>
+
+  <text x="594" y="325" fill="#cbd5e1" font-size="12">Q4_K_M (std)</text>
+  <rect x="708" y="311" width="74" height="18" rx="4" fill="#14b8a6"/>
+  <text x="790" y="325" fill="#5eead4" font-size="11.5" font-weight="700">1.23 GiB (1.32 GB)</text>
+
+  <text x="594" y="352" fill="#5eead4" font-size="12" font-weight="700">IQ3_M (compact)</text>
+  <rect x="708" y="338" width="52" height="18" rx="4" fill="#0d9488"/>
+  <text x="768" y="352" fill="#5eead4" font-size="11.5" font-weight="700">894.9 MiB (-29.1%)</text>
+</svg>

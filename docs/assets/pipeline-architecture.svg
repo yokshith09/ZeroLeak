@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5eead4"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="620" rx="16" fill="url(#bg)"/>
+  <text x="40" y="44" fill="#f8fafc" font-size="24" font-weight="700">ZeroLeak — System &amp; Model Architecture</text>
+  <text x="40" y="68" fill="#94a3b8" font-size="13">100% offline detection, masking, and restoration on a normal laptop • Raw input text never leaves the device unmasked</text>
+
+  <!-- Local Machine Boundary -->
+  <rect x="28" y="92" width="845" height="498" rx="14" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="46" y="116" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="1.2">LOCAL MACHINE ONLY (127.0.0.1)</text>
+
+  <!-- Column 1: Surfaces -->
+  <text x="48" y="148" fill="#cbd5e1" font-size="12" font-weight="700">USER SURFACES</text>
+
+  <rect x="48" y="162" width="182" height="58" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="64" y="187" fill="#f1f5f9" font-size="13" font-weight="600">Local Web UI</text>
+  <text x="64" y="206" fill="#94a3b8" font-size="11">http://127.0.0.1:8765/</text>
+
+  <rect x="48" y="232" width="182" height="58" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="64" y="257" fill="#f1f5f9" font-size="13" font-weight="600">Chrome / Edge / Brave</text>
+  <text x="64" y="276" fill="#94a3b8" font-size="11">Manifest V3 right-click ext.</text>
+
+  <rect x="48" y="302" width="182" height="58" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="64" y="327" fill="#f1f5f9" font-size="13" font-weight="600">Explorer Right-Click</text>
+  <text x="64" y="346" fill="#94a3b8" font-size="11">.txt .log .md .env .csv .json</text>
+
+  <rect x="48" y="372" width="182" height="58" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="64" y="397" fill="#f1f5f9" font-size="13" font-weight="600">Global Hotkeys</text>
+  <text x="64" y="416" fill="#94a3b8" font-size="11">Ctrl+Alt+M / Ctrl+Alt+R</text>
+
+  <rect x="48" y="442" width="182" height="58" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="64" y="467" fill="#f1f5f9" font-size="13" font-weight="600">Python CLI</text>
+  <text x="64" y="486" fill="#94a3b8" font-size="11">zeroleak.cli protect / demo</text>
+
+  <!-- Connectors Surfaces -> Service -->
+  <path d="M 230 191 L 270 300" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M 230 261 L 270 315" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M 230 331 L 270 331" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M 230 401 L 270 347" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M 230 471 L 270 362" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Column 2: Service & Detection Core -->
+  <rect x="274" y="140" width="368" height="426" rx="12" fill="#0f172a" stroke="#0f766e" stroke-width="2"/>
+  <rect x="274" y="140" width="368" height="36" rx="11" fill="url(#teal)"/>
+  <text x="292" y="163" fill="#042f2e" font-size="13" font-weight="700">zeroleak.service — Local Privacy Engine</text>
+
+  <!-- Auth + Session strip -->
+  <rect x="292" y="190" width="332" height="40" rx="7" fill="#172033" stroke="#334155"/>
+  <text x="306" y="214" fill="#cbd5e1" font-size="11.5">Token auth • Strict Host/Origin • Per-session lock • Inference lock</text>
+
+  <!-- Stage 0 -->
+  <rect x="292" y="244" width="332" height="44" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="306" y="264" fill="#f8fafc" font-size="12.5" font-weight="600">Stage 0 — Line-Bounded Chunker</text>
+  <text x="306" y="280" fill="#94a3b8" font-size="11">~3,000 char chunks • 400 char overlap (zeroleak/model.py)</text>
+
+  <!-- Arrows Stage 0 -> Stage 1 & 2 -->
+  <path d="M 375 288 L 375 314" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M 540 288 L 540 314" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Stage 1 -->
+  <rect x="292" y="316" width="160" height="106" rx="8" fill="#132a2e" stroke="#14b8a6"/>
+  <text x="304" y="338" fill="#5eead4" font-size="12" font-weight="700">Stage 1 — Rules</text>
+  <text x="304" y="356" fill="#cbd5e1" font-size="10.8">Regex + Checksums</text>
+  <text x="304" y="372" fill="#94a3b8" font-size="10.2">• PAN, GSTIN, Verhoeff</text>
+  <text x="304" y="387" fill="#94a3b8" font-size="10.2">• Luhn cards, UPI, IFSC</text>
+  <text x="304" y="402" fill="#94a3b8" font-size="10.2">• API keys, DB URIs, IPs</text>
+  <text x="304" y="415" fill="#5eead4" font-size="9.8">&lt;1 ms • Injection-proof</text>
+
+  <!-- Stage 2 -->
+  <rect x="464" y="316" width="160" height="106" rx="8" fill="#1e2438" stroke="#6366f1"/>
+  <text x="476" y="338" fill="#a5b4fc" font-size="12" font-weight="700">Stage 2 — Local AI</text>
+  <text x="476" y="356" fill="#e2e8f0" font-size="10.8">Qwen3.5-2B + LoRA</text>
+  <text x="476" y="372" fill="#94a3b8" font-size="10.2">• Q4_K_M: 1.32 GB</text>
+  <text x="476" y="387" fill="#94a3b8" font-size="10.2">• IQ3_M: 894.9 MiB</text>
+  <text x="476" y="402" fill="#94a3b8" font-size="10.2">• Names, orgs, medical,</text>
+  <text x="476" y="415" fill="#a5b4fc" font-size="9.8">  indirect PII, OCR noise</text>
+
+  <!-- Arrows Stage 1 & 2 -> Stage 3 -->
+  <path d="M 375 422 L 420 444" stroke="#5eead4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M 540 422 L 495 444" stroke="#a5b4fc" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Stage 3 -->
+  <rect x="292" y="446" width="332" height="52" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="306" y="467" fill="#f8fafc" font-size="12.5" font-weight="600">Stage 3 — Filter, Verify, Relabel &amp; Policy</text>
+  <text x="306" y="485" fill="#94a3b8" font-size="10.8">Drop dummies • Verify offsets • CRITICAL wins • STRICT / BALANCED / DEV</text>
+
+  <!-- Fallback note -->
+  <rect x="292" y="510" width="332" height="38" rx="7" fill="#2d2109" stroke="#f59e0b"/>
+  <text x="306" y="534" fill="#fde68a" font-size="11" font-weight="600">If model is offline → Rules-only fallback + explicit warning</text>
+
+  <!-- Column 3: Vault & Stage 4 -->
+  <rect x="678" y="180" width="174" height="148" rx="10" fill="#172033" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="694" y="206" fill="#5eead4" font-size="12.5" font-weight="700">Stage 4 — Masker</text>
+  <text x="694" y="226" fill="#cbd5e1" font-size="11">Offset replacement</text>
+  <rect x="694" y="242" width="142" height="32" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="706" y="262" fill="#5eead4" font-size="11.5" font-family="ui-monospace, Consolas, monospace">«PERSON_1»</text>
+  <rect x="694" y="282" width="142" height="32" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="706" y="302" fill="#5eead4" font-size="11.5" font-family="ui-monospace, Consolas, monospace">«GOV_ID_1»</text>
+
+  <rect x="678" y="366" width="174" height="148" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="694" y="392" fill="#7dd3fc" font-size="12.5" font-weight="700">In-RAM Vault</text>
+  <text x="694" y="412" fill="#cbd5e1" font-size="11">Per-session isolation</text>
+  <text x="694" y="434" fill="#94a3b8" font-size="10.5">• 30-min TTL auto-expire</text>
+  <text x="694" y="452" fill="#94a3b8" font-size="10.5">• Never written to disk</text>
+  <text x="694" y="470" fill="#94a3b8" font-size="10.5">• Fuzzy token restore</text>
+  <text x="694" y="488" fill="#94a3b8" font-size="10.5">• Shred anytime</text>
+
+  <path d="M 624 472 L 660 472 L 660 254 L 676 254" stroke="#5eead4" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+  <path d="M 765 328 L 765 364" stroke="#7dd3fc" stroke-width="1.8" fill="none" marker-end="url(#arrMuted)" marker-start="url(#arrMuted)"/>
+
+  <!-- Cloud AI Box (Outside boundary) -->
+  <rect x="906" y="216" width="184" height="232" rx="14" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="936" y="254" fill="#f8fafc" font-size="15" font-weight="700">Cloud AI Tool</text>
+  <text x="930" y="276" fill="#94a3b8" font-size="11.5">ChatGPT • Claude • Gemini</text>
+  <rect x="926" y="302" width="144" height="58" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="938" y="324" fill="#cbd5e1" font-size="10.8">Sees ONLY masked</text>
+  <text x="938" y="342" fill="#5eead4" font-size="10.8" font-family="ui-monospace, Consolas, monospace">«PERSON_1» tokens</text>
+  <text x="930" y="400" fill="#94a3b8" font-size="10.8">Never sees real names,</text>
+  <text x="930" y="416" fill="#94a3b8" font-size="10.8">IDs, cards, or API keys</text>
+
+  <!-- Mask -> Cloud -> Restore arrows -->
+  <path d="M 852 254 L 904 254" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="858" y="244" fill="#5eead4" font-size="9.5" font-weight="600">masked</text>
+  <path d="M 904 420 L 854 420" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arrMuted)"/>
+  <text x="860" y="410" fill="#7dd3fc" font-size="9.5" font-weight="600">reply</text>
+</svg>

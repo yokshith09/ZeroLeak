@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 350" width="1120" height="350" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="350" rx="16" fill="#0f172a"/>
+  <text x="36" y="40" fill="#f8fafc" font-size="21" font-weight="700">Stage 2 Model Architecture — Qwen3.5-2B + LoRA</text>
+  <text x="36" y="62" fill="#94a3b8" font-size="12.5">Hybrid linear + full attention backbone • 24 active layers • LoRA (r=16, α=32, 96 linear modules) merged into GGUF</text>
+
+  <!-- Input Prompt -->
+  <rect x="34" y="102" width="160" height="122" rx="10" fill="#172033" stroke="#334155"/>
+  <text x="50" y="128" fill="#5eead4" font-size="12" font-weight="700">Prompt Input</text>
+  <text x="50" y="148" fill="#cbd5e1" font-size="10.8">15-type instruction</text>
+  <text x="50" y="164" fill="#cbd5e1" font-size="10.8">+ &lt;TEXT&gt; chunk &lt;/TEXT&gt;</text>
+  <text x="50" y="186" fill="#94a3b8" font-size="10.2">No regex hints</text>
+  <text x="50" y="201" fill="#94a3b8" font-size="10.2">(prevents anchoring)</text>
+
+  <line x1="194" y1="163" x2="224" y2="163" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ma)"/>
+
+  <!-- Tied Embedding -->
+  <rect x="228" y="102" width="150" height="122" rx="10" fill="#1e2438" stroke="#6366f1"/>
+  <text x="242" y="128" fill="#a5b4fc" font-size="12" font-weight="700">Tied Embedding</text>
+  <text x="242" y="148" fill="#e2e8f0" font-size="10.8">[2048 × 248,320]</text>
+  <text x="242" y="168" fill="#94a3b8" font-size="10.2">F16: 970.0 MiB</text>
+  <text x="242" y="184" fill="#94a3b8" font-size="10.2">Q4_K_M: 397.9 MiB (q6_K)</text>
+  <text x="242" y="200" fill="#5eead4" font-size="10.2">IQ3_M: 272.8 MiB (q4_K)</text>
+
+  <line x1="378" y1="163" x2="408" y2="163" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ma)"/>
+
+  <!-- 24-layer Hybrid Stack -->
+  <rect x="412" y="88" width="320" height="150" rx="12" fill="#172033" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="430" y="112" fill="#5eead4" font-size="12.5" font-weight="700">24 Active Decoder Layers (×6 Repeating Blocks)</text>
+
+  <rect x="430" y="124" width="60" height="58" rx="6" fill="#132a2e" stroke="#14b8a6"/>
+  <text x="442" y="149" fill="#cbd5e1" font-size="9.5" font-weight="600">Linear</text>
+  <text x="444" y="163" fill="#94a3b8" font-size="9">Attn</text>
+
+  <rect x="498" y="124" width="60" height="58" rx="6" fill="#132a2e" stroke="#14b8a6"/>
+  <text x="510" y="149" fill="#cbd5e1" font-size="9.5" font-weight="600">Linear</text>
+  <text x="512" y="163" fill="#94a3b8" font-size="9">Attn</text>
+
+  <rect x="566" y="124" width="60" height="58" rx="6" fill="#132a2e" stroke="#14b8a6"/>
+  <text x="578" y="149" fill="#cbd5e1" font-size="9.5" font-weight="600">Linear</text>
+  <text x="580" y="163" fill="#94a3b8" font-size="9">Attn</text>
+
+  <rect x="634" y="124" width="80" height="58" rx="6" fill="#1e2438" stroke="#818cf8"/>
+  <text x="647" y="149" fill="#c7d2fe" font-size="9.5" font-weight="700">Full Attn</text>
+  <text x="645" y="163" fill="#94a3b8" font-size="9">8Q / 2KV hd</text>
+
+  <text x="430" y="205" fill="#94a3b8" font-size="10.2">hidden_size = 2048 • ffn = 6144 (SiLU) • 18 linear + 6 full attn</text>
+  <text x="430" y="222" fill="#a5b4fc" font-size="10.2">LoRA merged: W += (α/r) · B·A across 96 linear layers (scale 2.0)</text>
+
+  <line x1="732" y1="163" x2="762" y2="163" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ma)"/>
+
+  <!-- Constrained Decoding Head -->
+  <rect x="766" y="102" width="166" height="122" rx="10" fill="#172033" stroke="#334155"/>
+  <text x="780" y="128" fill="#5eead4" font-size="12" font-weight="700">Grammar Decoding</text>
+  <text x="780" y="148" fill="#cbd5e1" font-size="10.6">enable_thinking = False</text>
+  <text x="780" y="166" fill="#cbd5e1" font-size="10.6">temperature = 0</text>
+  <text x="780" y="186" fill="#94a3b8" font-size="10.2">JSON-schema grammar</text>
+  <text x="780" y="202" fill="#94a3b8" font-size="10.2">forces valid spans list</text>
+
+  <line x1="932" y1="163" x2="960" y2="163" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ma)"/>
+
+  <!-- Output -->
+  <rect x="964" y="102" width="122" height="122" rx="10" fill="#0d2f30" stroke="#14b8a6"/>
+  <text x="978" y="128" fill="#5eead4" font-size="12" font-weight="700">JSON Output</text>
+  <text x="978" y="152" fill="#e2e8f0" font-size="10" font-family="ui-monospace, Consolas, monospace">{"spans":[</text>
+  <text x="984" y="168" fill="#5eead4" font-size="10" font-family="ui-monospace, Consolas, monospace">{"text":..,</text>
+  <text x="984" y="184" fill="#5eead4" font-size="10" font-family="ui-monospace, Consolas, monospace">"type":..}</text>
+  <text x="978" y="200" fill="#e2e8f0" font-size="10" font-family="ui-monospace, Consolas, monospace">]}</text>
+
+  <!-- Bottom strip: Training & Quantization summary -->
+  <rect x="34" y="262" width="330" height="62" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="50" y="285" fill="#f8fafc" font-size="11.5" font-weight="700">Training (Adaption AutoScientist + Data)</text>
+  <text x="50" y="305" fill="#94a3b8" font-size="10.5">5,000 synthetic + 1,390 HI/TE/EN-IN audited rows • 3 epochs</text>
+
+  <rect x="380" y="262" width="360" height="62" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="396" y="285" fill="#f8fafc" font-size="11.5" font-weight="700">Compact Build Optimization (IQ3_M)</text>
+  <text x="396" y="305" fill="#94a3b8" font-size="10.5">40-chunk imatrix • q4_K tied emb • blk.24 MTP pruned → 894.9 MiB</text>
+
+  <rect x="756" y="262" width="330" height="62" rx="9" fill="#172033" stroke="#334155"/>
+  <text x="772" y="285" fill="#f8fafc" font-size="11.5" font-weight="700">Planned v2 Track (~278 MB INT8 ONNX)</text>
+  <text x="772" y="305" fill="#94a3b8" font-size="10.5">XLM-R / IndicBERTv2 BIO tagger (scripts/train_encoder_onnx.py)</text>
+</svg>
