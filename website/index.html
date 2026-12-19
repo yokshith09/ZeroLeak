@@ -16,12 +16,49 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Lock Screen Overlay (Hold-to-Unlock) -->
+  <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div class="lock-kicker">127.0.0.1 · Local Vault Sealed</div>
+
+      <button class="lock-ring-btn" id="lockRingBtn" type="button" aria-label="Hold to unlock ZeroLeak workspace">
+        <svg class="lock-ring-svg" viewBox="0 0 152 152" aria-hidden="true">
+          <circle class="lock-ring-track" cx="76" cy="76" r="68"/>
+          <circle class="lock-ring-progress" id="lockRingProgress" cx="76" cy="76" r="68"/>
+        </svg>
+        <span class="lock-icon-wrap" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path class="lock-shackle" d="M11 14V10.5C11 7.46 13.46 5 16.5 5C19.54 5 22 7.46 22 10.5V14" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="8" y="14" width="17" height="13" rx="3" fill="#0F172A" stroke="#5EEAD4" stroke-width="2.2"/>
+            <circle cx="16.5" cy="20.5" r="2" fill="#5EEAD4"/>
+          </svg>
+        </span>
+      </button>
+
+      <h2 class="lock-title" id="lockTitle">ZeroLeak Vault</h2>
+      <p class="lock-sub" id="lockSub">Hold the seal to unlock (or press Enter)</p>
+
+      <div class="lock-checks" aria-hidden="true">
+        <div><span>Local rules engine</span><span class="lock-dot"></span></div>
+        <div><span>Offset-based masker</span><span class="lock-dot"></span></div>
+        <div><span>External telemetry</span><span style="color:#64748B">DISABLED</span></div>
+      </div>
+
+      <button class="lock-skip" id="lockSkip" type="button">Skip lock animation</button>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="ZeroLeak home">
         <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 2.5L4.5 5.6V11.8C4.5 16.4 7.7 20.5 12 21.8C16.3 20.5 19.5 16.4 19.5 11.8V5.6L12 2.5Z" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M8.8 12.2L10.9 14.3L15.4 9.7" stroke="#346538" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8.8 12.2L10.9 14.3L15.4 9.7" stroke="#2D5C31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span>ZeroLeak</span>
       </a>
@@ -36,7 +73,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-secondary btn-sm" href="https://huggingface.co/YOKSHITH/zeroleak" target="_blank" rel="noopener noreferrer">Models</a>
+        <button class="btn btn-secondary btn-sm" id="replayLockBtn" type="button" title="Replay lock screen">Lock</button>
         <a class="btn btn-primary btn-sm" href="https://github.com/yokshith09/ZeroLeak" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
       </div>
@@ -44,42 +81,123 @@
   </header>
 
   <main id="main">
-    <!-- Hero + Live Playground -->
+    <!-- Hero + Live Animated Vault Visual + Playground -->
     <section class="hero" id="top">
       <div class="container">
-        <div class="hero-top">
-          <span class="badge badge-green">Apache-2.0 · Offline-first</span>
-          <h1>Keep secrets on your laptop before you prompt cloud AI.</h1>
-          <p class="lead">
-            ZeroLeak detects personal data and secrets locally, replaces them with reversible placeholders like <code>«PERSON_1»</code> before anything leaves your machine, and restores the real values in the AI reply.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="https://github.com/yokshith09/ZeroLeak" target="_blank" rel="noopener noreferrer">Get ZeroLeak on GitHub</a>
-            <a class="btn btn-secondary" href="https://huggingface.co/YOKSHITH/zeroleak" target="_blank" rel="noopener noreferrer">Download GGUF models</a>
-            <a class="btn btn-secondary" href="#benchmarks">View measured results</a>
+        <div class="hero-split">
+          <div class="hero-top">
+            <span class="badge badge-green">Apache-2.0 · Offline-first</span>
+            <h1>Keep secrets on your laptop before you prompt cloud AI.</h1>
+            <p class="lead">
+              ZeroLeak detects personal data and secrets locally, replaces them with reversible placeholders like <code>«PERSON_1»</code> before anything leaves your machine, and restores the real values in the AI reply.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/yokshith09/ZeroLeak" target="_blank" rel="noopener noreferrer">Get ZeroLeak on GitHub</a>
+              <a class="btn btn-secondary" href="https://huggingface.co/YOKSHITH/zeroleak" target="_blank" rel="noopener noreferrer">Download GGUF models</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong>0 of 251</strong>
+                <span>Critical items leaked</span>
+              </div>
+              <div class="metric-item">
+                <strong>0.994 / 0.960</strong>
+                <span>macro-F1 (Q4 / IQ3)</span>
+              </div>
+              <div class="metric-item">
+                <strong>894.9 MiB</strong>
+                <span>Compact GGUF (-29.1%)</span>
+              </div>
+              <div class="metric-item">
+                <strong>70 passing</strong>
+                <span>Automated tests</span>
+              </div>
+            </div>
           </div>
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <strong>0 of 251</strong>
-              <span>Critical items leaked (synthetic test)</span>
+
+          <!-- Animated Hero Visual (Kinetic Shield / Data Stream) -->
+          <div class="hero-visual" id="heroVisual" aria-label="Animated visualization of raw sensitive text passing through the local ZeroLeak shield and emerging as anonymized placeholder tokens.">
+            <div class="hero-visual-header">
+              <span class="live-dot">LOCAL SHIELD ACTIVE</span>
+              <span>127.0.0.1:8765</span>
             </div>
-            <div class="metric-item">
-              <strong>0.994 / 0.960</strong>
-              <span>macro-F1 (Q4_K_M / IQ3_M)</span>
-            </div>
-            <div class="metric-item">
-              <strong>894.9 MiB</strong>
-              <span>Compact GGUF footprint (-29.1%)</span>
-            </div>
-            <div class="metric-item">
-              <strong>70 passing</strong>
-              <span>Deterministic &amp; service tests</span>
+
+            <svg class="vault-svg" viewBox="0 0 480 290" role="img" aria-label="Sensitive fields enter the rotating ZeroLeak shield from the left and exit as safe tokens on the right.">
+              <defs>
+                <radialGradient id="shieldGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#14B8A6" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#5EEAD4" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle grid lines -->
+              <line x1="20" y1="85" x2="460" y2="85" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 6"/>
+              <line x1="20" y1="145" x2="460" y2="145" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 6"/>
+              <line x1="20" y1="205" x2="460" y2="205" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 6"/>
+
+              <!-- Labels -->
+              <text x="16" y="26" fill="#64748B" font-size="9.5" font-family="ui-monospace, monospace" letter-spacing="1">RAW INPUT</text>
+              <text x="380" y="26" fill="#5EEAD4" font-size="9.5" font-family="ui-monospace, monospace" letter-spacing="1">TO CLOUD AI</text>
+
+              <!-- Center Glow -->
+              <circle cx="240" cy="145" r="102" fill="url(#shieldGlow)"/>
+
+              <!-- Incoming raw sensitive pills -->
+              <g class="stream-raw-1">
+                <rect x="30" y="72" width="108" height="24" rx="5" fill="#2A1418" stroke="#EF4444" stroke-opacity="0.7"/>
+                <text x="40" y="88" fill="#FCA5A5" font-size="10.5" font-family="ui-monospace, monospace">AVCFR9560H</text>
+              </g>
+              <g class="stream-raw-2">
+                <rect x="30" y="133" width="108" height="24" rx="5" fill="#2A1418" stroke="#EF4444" stroke-opacity="0.7"/>
+                <text x="40" y="149" fill="#FCA5A5" font-size="10.5" font-family="ui-monospace, monospace">Priya Nair</text>
+              </g>
+              <g class="stream-raw-3">
+                <rect x="30" y="193" width="108" height="24" rx="5" fill="#2A1418" stroke="#EF4444" stroke-opacity="0.7"/>
+                <text x="40" y="209" fill="#FCA5A5" font-size="10.5" font-family="ui-monospace, monospace">sk_live_…</text>
+              </g>
+
+              <!-- Outgoing safe tokens -->
+              <g class="stream-tok-1">
+                <rect x="292" y="72" width="114" height="24" rx="5" fill="#0D2F30" stroke="#14B8A6"/>
+                <text x="304" y="88" fill="#5EEAD4" font-size="10.5" font-family="ui-monospace, monospace">«GOV_ID_1»</text>
+              </g>
+              <g class="stream-tok-2">
+                <rect x="292" y="133" width="114" height="24" rx="5" fill="#0D2F30" stroke="#14B8A6"/>
+                <text x="304" y="149" fill="#5EEAD4" font-size="10.5" font-family="ui-monospace, monospace">«PERSON_1»</text>
+              </g>
+              <g class="stream-tok-3">
+                <rect x="292" y="193" width="122" height="24" rx="5" fill="#0D2F30" stroke="#14B8A6"/>
+                <text x="302" y="209" fill="#5EEAD4" font-size="10.5" font-family="ui-monospace, monospace">«API_SECRET_1»</text>
+              </g>
+
+              <!-- Rotating Aperture Rings -->
+              <g class="orbit-slow">
+                <circle cx="240" cy="145" r="72" fill="none" stroke="#14B8A6" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="10 8"/>
+              </g>
+              <g class="orbit-rev">
+                <circle cx="240" cy="145" r="58" fill="none" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="22 14"/>
+              </g>
+
+              <!-- Center Shield Core -->
+              <path d="M240 94 L276 108 V147 C276 171 259 189 240 197 C221 189 204 171 204 147 V108 Z" fill="#131C26" stroke="#14B8A6" stroke-width="2.2"/>
+              <rect class="scan-beam" x="208" y="143" width="64" height="3" fill="url(#beamGrad)"/>
+              <path d="M229 145 L236.5 152.5 L252 136" fill="none" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <div class="hero-visual-footer">
+              <span>Stage 1 Rules + Stage 2 Qwen3.5-2B</span>
+              <span>In-RAM Vault · 30m TTL</span>
             </div>
           </div>
         </div>
 
-        <!-- Faux OS Window Playground -->
-        <div class="window reveal" aria-label="Interactive masking preview">
+        <!-- Faux OS Window Playground with Hold-to-Reveal & Hold-to-Shred -->
+        <div class="window reveal" id="playgroundWindow" aria-label="Interactive masking preview">
           <div class="window-bar">
             <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="window-title">zeroleak-preview · browser-side demo (no network calls)</div>
@@ -104,13 +222,23 @@
             <div class="pane">
               <div class="pane-label">
                 <label for="demoInput">Original text (synthetic sample)</label>
+                <button class="btn btn-secondary btn-sm hold-btn danger-hold" id="holdShredBtn" type="button">
+                  <span class="hold-fill" aria-hidden="true"></span>
+                  <span class="hold-label">Hold to shred</span>
+                </button>
               </div>
               <textarea id="demoInput" class="demo-textarea" spellcheck="false"></textarea>
             </div>
             <div class="pane">
               <div class="pane-label">
                 <span>Masked output sent to cloud AI</span>
-                <button class="btn btn-secondary btn-sm" id="copyMaskedBtn" type="button">Copy masked</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button class="btn btn-secondary btn-sm hold-btn" id="holdRevealBtn" type="button">
+                    <span class="hold-fill" aria-hidden="true"></span>
+                    <span class="hold-label">Hold to reveal</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="copyMaskedBtn" type="button">Copy masked</button>
+                </div>
               </div>
               <div id="demoOutput" class="demo-output" aria-live="polite"></div>
             </div>
@@ -123,7 +251,7 @@
 
           <div class="playground-footer">
             <span id="demoStats">Ready.</span>
-            <span>The desktop app adds local <code>Qwen3.5-2B</code> to catch arbitrary names, medical notes, and indirect clues.</span>
+            <span>Hold <strong>Reveal</strong> to peek at originals; release to re-mask instantly.</span>
           </div>
         </div>
       </div>
@@ -142,22 +270,22 @@
 
         <div class="workflow-grid">
           <div class="workflow-steps">
-            <article class="step-card active" data-step="0" tabindex="0">
+            <article class="step-card active reveal" data-step="0" tabindex="0">
               <div class="step-num">01 / CHUNK</div>
               <h3>Line-bounded splitting on device</h3>
               <p>Long files and chat logs are split into 3,000-character chunks with 400-character overlap so IDs and names never break at boundaries.</p>
             </article>
-            <article class="step-card" data-step="1" tabindex="0">
+            <article class="step-card reveal" data-step="1" tabindex="0">
               <div class="step-num">02 / DETECT</div>
               <h3>Regex + checksums alongside Qwen3.5-2B</h3>
               <p>Structured secrets (PAN, Aadhaar Verhoeff, Luhn cards, API keys, DB URIs) are caught deterministically. Contextual PII (names, orgs, medical notes) is caught by the local model.</p>
             </article>
-            <article class="step-card" data-step="2" tabindex="0">
+            <article class="step-card reveal" data-step="2" tabindex="0">
               <div class="step-num">03 / VERIFY &amp; POLICY</div>
               <h3>No blind model outputs, no hidden leaks</h3>
               <p>Placeholders, env-var names, and loopback addresses are filtered out. Every span is matched to exact character offsets before policy modes run in Python.</p>
             </article>
-            <article class="step-card" data-step="3" tabindex="0">
+            <article class="step-card reveal" data-step="3" tabindex="0">
               <div class="step-num">04 / MASK &amp; RESTORE</div>
               <h3>Isolated in-RAM Vault with 30-minute TTL</h3>
               <p>Values are swapped by character offset, never global string replace. Replies are restored locally with fuzzy token matching, and sessions can be shredded anytime.</p>
@@ -386,35 +514,35 @@
         </div>
 
         <div class="faq-list">
-          <div class="faq-item">
+          <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false">
               <span>Does ZeroLeak ever send my text to a server?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p>No. Both <code>zeroleak.service</code> and <code>llama-server --no-webui</code> bind strictly to <code>127.0.0.1</code> with per-boot token authentication, strict <code>Host</code>/<code>Origin</code> checks, and no disk logging of input text.</p></div>
           </div>
-          <div class="faq-item">
+          <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false">
               <span>What happens if the local AI model is stopped?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p>ZeroLeak falls back to deterministic regex and checksum rules so structured secrets and IDs are still masked, and shows an explicit warning banner explaining that names and indirect contextual clues may be missed.</p></div>
           </div>
-          <div class="faq-item">
+          <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false">
               <span>Does it handle PDFs, DOCX files, or Aadhaar/PAN image scans?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p>Not in v1. ZeroLeak processes plain text (<code>.txt .log .md .env .csv .json .yaml</code>), clipboard selections, and browser text inputs. Binary document parsing and OCR are on the roadmap.</p></div>
           </div>
-          <div class="faq-item">
+          <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false">
               <span>Can I use it on a laptop without a dedicated GPU?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p>Yes. Omit <code>--device Vulkan1</code> to run on CPU. The standard <code>Q4_K_M</code> model runs around 1.1 s per message on a Ryzen 7 7735HS laptop CPU, and the compact <code>IQ3_M</code> build lowers disk size to 894.9 MiB. A planned ~278 MB INT8 ONNX encoder will further cut CPU memory and latency.</p></div>
           </div>
-          <div class="faq-item">
+          <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false">
               <span>Why is the model card honest about 0.726 on hand-written text?</span>
               <span class="faq-icon" aria-hidden="true">+</span>

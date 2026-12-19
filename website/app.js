@@ -1,7 +1,143 @@
 (() => {
   const { SAMPLES, protect, restore } = window.ZeroLeakDemo;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Mobile nav toggle
+  // ================= SCROLL PROGRESS + HERO PARALLAX =================
+  const progressBar = document.getElementById("scrollProgressBar");
+  const heroVisual = document.getElementById("heroVisual");
+  let rafPending = false;
+
+  function onScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+      }
+      if (heroVisual && !reducedMotion && y < 900) {
+        heroVisual.style.transform = `translate3d(0, ${y * 0.045}px, 0)`;
+      }
+      rafPending = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ================= LOCK SCREEN (HOLD TO UNLOCK) =================
+  const lockScreen = document.getElementById("lockScreen");
+  const lockBtn = document.getElementById("lockRingBtn");
+  const lockProgress = document.getElementById("lockRingProgress");
+  const lockSub = document.getElementById("lockSub");
+  const lockSkip = document.getElementById("lockSkip");
+  const replayLockBtn = document.getElementById("replayLockBtn");
+  const RING_LEN = 427.25;
+  const HOLD_MS = 850;
+  let holdRAF = 0;
+  let holdStart = 0;
+  let holdPct = 0;
+  let isHoldingLock = false;
+  let isUnlocked = false;
+
+  function setRing(pct) {
+    holdPct = Math.max(0, Math.min(1, pct));
+    if (lockProgress) {
+      lockProgress.style.strokeDashoffset = String(RING_LEN * (1 - holdPct));
+    }
+  }
+
+  function unlockVault() {
+    if (isUnlocked || !lockScreen) return;
+    isUnlocked = true;
+    cancelAnimationFrame(holdRAF);
+    setRing(1);
+    lockScreen.classList.add("shackle-open");
+    if (lockSub) lockSub.textContent = "Vault unsealed — entering local workspace.";
+    sessionStorage.setItem("zl_unlocked", "1");
+    setTimeout(() => {
+      lockScreen.classList.add("unlocked");
+      document.body.classList.remove("locked");
+    }, reducedMotion ? 0 : 420);
+  }
+
+  function showLockScreen() {
+    if (!lockScreen) return;
+    isUnlocked = false;
+    setRing(0);
+    lockScreen.classList.remove("shackle-open", "unlocked");
+    if (lockSub) lockSub.textContent = "Hold the seal to unlock (or press Enter)";
+    document.body.classList.add("locked");
+  }
+
+  function tickHold(now) {
+    if (!isHoldingLock) return;
+    const elapsed = now - holdStart;
+    const pct = elapsed / HOLD_MS;
+    setRing(pct);
+    if (lockSub) {
+      lockSub.textContent = pct < 1
+        ? `Verifying local seal… ${Math.round(Math.min(100, pct * 100))}%`
+        : "Unlocked.";
+    }
+    if (pct >= 1) {
+      isHoldingLock = false;
+      if (lockBtn) lockBtn.classList.remove("holding");
+      unlockVault();
+      return;
+    }
+    holdRAF = requestAnimationFrame(tickHold);
+  }
+
+  function tickRelease() {
+    if (isHoldingLock || isUnlocked) return;
+    if (holdPct <= 0.01) {
+      setRing(0);
+      return;
+    }
+    setRing(holdPct - 0.075);
+    holdRAF = requestAnimationFrame(tickRelease);
+  }
+
+  if (lockScreen && lockBtn) {
+    if (sessionStorage.getItem("zl_unlocked") === "1" || reducedMotion) {
+      isUnlocked = true;
+      lockScreen.classList.add("unlocked");
+    } else {
+      document.body.classList.add("locked");
+    }
+
+    const startHold = (e) => {
+      if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return;
+      if (e.type === "keydown" && e.repeat) return;
+      if (isUnlocked) return;
+      e.preventDefault();
+      isHoldingLock = true;
+      lockBtn.classList.add("holding");
+      cancelAnimationFrame(holdRAF);
+      holdStart = performance.now() - holdPct * HOLD_MS;
+      holdRAF = requestAnimationFrame(tickHold);
+    };
+
+    const endHold = () => {
+      if (!isHoldingLock || isUnlocked) return;
+      isHoldingLock = false;
+      lockBtn.classList.remove("holding");
+      if (lockSub) lockSub.textContent = "Released early — hold to complete unlock.";
+      cancelAnimationFrame(holdRAF);
+      holdRAF = requestAnimationFrame(tickRelease);
+    };
+
+    lockBtn.addEventListener("pointerdown", startHold);
+    window.addEventListener("pointerup", endHold);
+    window.addEventListener("pointercancel", endHold);
+    lockBtn.addEventListener("keydown", startHold);
+    lockBtn.addEventListener("keyup", endHold);
+    if (lockSkip) lockSkip.addEventListener("click", unlockVault);
+    if (replayLockBtn) replayLockBtn.addEventListener("click", showLockScreen);
+  }
+
+  // ================= MOBILE NAV =================
   const menuBtn = document.getElementById("menuBtn");
   const navLinks = document.getElementById("navLinks");
   if (menuBtn && navLinks) {
@@ -17,17 +153,21 @@
     });
   }
 
-  // Interactive playground
+  // ================= INTERACTIVE PLAYGROUND + HOLD TO REVEAL / SHRED =================
   const inputEl = document.getElementById("demoInput");
   const outputEl = document.getElementById("demoOutput");
   const statsEl = document.getElementById("demoStats");
   const restoreEl = document.getElementById("restorePreview");
   const copyBtn = document.getElementById("copyMaskedBtn");
+  const holdRevealBtn = document.getElementById("holdRevealBtn");
+  const holdShredBtn = document.getElementById("holdShredBtn");
+  const playgroundWin = document.getElementById("playgroundWindow");
   const modeButtons = document.querySelectorAll(".mode-btn");
   const sampleButtons = document.querySelectorAll(".sample-btn");
 
   let mode = "BALANCED";
   let lastResult = null;
+  let revealActive = false;
 
   function render() {
     if (!inputEl || !outputEl) return;
@@ -38,8 +178,9 @@
         outputEl.appendChild(document.createTextNode(part.value));
       } else {
         const span = document.createElement("span");
-        span.className = "tok" + (part.risk === "CRITICAL" ? " tok-crit" : "");
-        span.textContent = part.value;
+        const orig = lastResult.vault.get(part.value) || part.value;
+        span.className = "tok" + (revealActive ? " tok-revealed" : (part.risk === "CRITICAL" ? " tok-crit" : ""));
+        span.textContent = revealActive ? orig : part.value;
         span.title = `${part.type} (${part.risk})`;
         outputEl.appendChild(span);
       }
@@ -47,14 +188,105 @@
     const summary = Object.entries(lastResult.counts)
       .map(([k, v]) => `${k}: ${v}`)
       .join(" · ");
-    statsEl.textContent = lastResult.total
-      ? `Masked ${lastResult.total} span(s) in ${mode} mode — ${summary}`
-      : `0 spans matched in ${mode} mode.`;
+    statsEl.textContent = revealActive
+      ? `Revealing ${lastResult.total} original value(s) — release to re-mask.`
+      : (lastResult.total
+        ? `Masked ${lastResult.total} span(s) in ${mode} mode — ${summary}`
+        : `0 spans matched in ${mode} mode.`);
 
     if (restoreEl) {
       const restored = restore(lastResult.masked, lastResult.vault);
       restoreEl.textContent = restored.slice(0, 180) + (restored.length > 180 ? "..." : "");
     }
+  }
+
+  // Generic hold-and-release bar helper
+  function bindHoldFill(btn, durationMs, onComplete, onStateChange) {
+    if (!btn) return;
+    const fill = btn.querySelector(".hold-fill");
+    let raf = 0;
+    let start = 0;
+    let pct = 0;
+    let active = false;
+
+    const draw = (p) => {
+      pct = Math.max(0, Math.min(1, p));
+      if (fill) fill.style.transform = `scaleX(${pct})`;
+    };
+
+    const tick = (now) => {
+      if (!active) return;
+      const p = (now - start) / durationMs;
+      draw(p);
+      if (p >= 1) {
+        active = false;
+        btn.classList.remove("holding");
+        onComplete();
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    const unwind = () => {
+      if (active || pct <= 0.01) { draw(0); return; }
+      draw(pct - 0.09);
+      raf = requestAnimationFrame(unwind);
+    };
+
+    const down = (e) => {
+      e.preventDefault();
+      active = true;
+      btn.classList.add("holding");
+      cancelAnimationFrame(raf);
+      start = performance.now();
+      if (onStateChange) onStateChange(true);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const up = () => {
+      if (!active && pct === 0) return;
+      active = false;
+      btn.classList.remove("holding");
+      if (onStateChange) onStateChange(false);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(unwind);
+    };
+
+    btn.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  }
+
+  if (holdRevealBtn) {
+    bindHoldFill(
+      holdRevealBtn,
+      500,
+      () => {},
+      (pressed) => {
+        revealActive = pressed;
+        render();
+      }
+    );
+  }
+
+  if (holdShredBtn) {
+    bindHoldFill(
+      holdShredBtn,
+      700,
+      () => {
+        inputEl.value = "";
+        revealActive = false;
+        if (playgroundWin) {
+          playgroundWin.classList.remove("shred-flash");
+          void playgroundWin.offsetWidth;
+          playgroundWin.classList.add("shred-flash");
+        }
+        render();
+        statsEl.textContent = "Demo vault shredded — memory cleared.";
+        const fill = holdShredBtn.querySelector(".hold-fill");
+        if (fill) fill.style.transform = "scaleX(0)";
+      }
+    );
   }
 
   modeButtons.forEach((btn) => {
@@ -94,7 +326,7 @@
     });
   }
 
-  // Workflow scroll storytelling
+  // ================= WORKFLOW SCROLL STORYTELLING =================
   const stageData = [
     {
       badge: "Stage 0 · Chunker",
@@ -147,13 +379,16 @@
     card.addEventListener("click", () => setStage(i));
   });
 
+  // ================= STAGGERED SCROLL REVEALS =================
+  document.querySelectorAll(".bento .reveal, .arch-grid .reveal, .pricing-grid .reveal").forEach((el, idx) => {
+    el.style.setProperty("--delay", `${(idx % 4) * 70}ms`);
+  });
+
   if ("IntersectionObserver" in window) {
     const stepObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setStage(Number(entry.target.dataset.step));
-          }
+          if (entry.isIntersecting) setStage(Number(entry.target.dataset.step));
         });
       },
       { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 }
@@ -176,7 +411,7 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in-view"));
   }
 
-  // FAQ accordion
+  // ================= FAQ ACCORDION =================
   document.querySelectorAll(".faq-item").forEach((item) => {
     const btn = item.querySelector(".faq-q");
     const icon = item.querySelector(".faq-icon");
