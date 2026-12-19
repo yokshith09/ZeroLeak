@@ -529,6 +529,18 @@ def test_gov_id_demoted_when_shape_does_not_match():
     assert [s.type for s in r.spans] == ["GOV_ID"]
 
 
+def test_model_mislabeled_email_relabeled_to_email():
+    # Compact IQ3_M may label an email as FINANCIAL_ID; _relabel must restore EMAIL without touching UPI IDs.
+    r = protect("Apply Here: priya@demo.in", mode="BALANCED",
+                model=lambda c: [{"text": "priya@demo.in", "type": "FINANCIAL_ID"}])
+    assert r.masked == "Apply Here: «EMAIL_1»"
+    assert [s.type for s in r.spans] == ["EMAIL"]
+    # UPI IDs have no dot-TLD and must stay FINANCIAL_ID
+    r_upi = protect("Pay suresh82@ybl now", mode="BALANCED",
+                    model=lambda c: [{"text": "suresh82@ybl", "type": "FINANCIAL_ID"}])
+    assert [s.type for s in r_upi.spans] == ["FINANCIAL_ID"]
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):

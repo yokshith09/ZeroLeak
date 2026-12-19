@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from .align import locate, merge
 from .filters import keep_model_span
 from .model import chunk_text
-from .scanner import _SIMPLE, scan
+from .scanner import _EMAIL, _SIMPLE, scan
 from .taxonomy import Span, allowed
 from .vault import Vault
 
@@ -26,6 +26,8 @@ def _relabel(text: str, s: Span) -> Span:
     if s.type == "GOV_ID" and s.source == "model" and not any(rx.fullmatch(v) for rx in _GOV_SHAPES) \
             and not _AADHAAR_SHAPE.fullmatch(v.translate(_OCR_TO_DIGIT)):  # OCR noise swaps digits for look-alikes
         return Span(s.start, s.end, "FINANCIAL_ID", s.source)
+    if s.type != "EMAIL" and s.source == "model" and _EMAIL.fullmatch(text[s.start:s.end].strip()):
+        return Span(s.start, s.end, "EMAIL", s.source)
     return s
 
 
