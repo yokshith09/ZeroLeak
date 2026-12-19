@@ -162,5 +162,5 @@ have caused.
 - `zeroleak-run3-IQ3_M-imatrix.gguf` — compact `imatrix`-calibrated model (`938 MB` / `894.9 MiB`, `-29.1%` smaller, identical `0/251` critical leak rate)
 - `adapter_model.safetensors` + `adapter_config.json` — the LoRA adapter alone,
   for use with the unquantized base model
-- Full pipeline code, tests (65 passing), and eval scripts:
+- Full pipeline code, tests (69 passing), and eval scripts:
   https://github.com/yokshith09/ZeroLeak
