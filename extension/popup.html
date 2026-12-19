@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ZeroLeak</title>
+  <style>
+    body { width: 290px; margin: 0; padding: 12px; font-family: system-ui, sans-serif; font-size: 13px; color: #111827; }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    .status { padding: 6px 8px; border-radius: 6px; font-weight: 600; margin-bottom: 10px; }
+    .ok { background: #d1fae5; color: #065f46; }
+    .warn { background: #fef3c7; color: #92400e; }
+    label { display: block; font-weight: 600; margin-top: 8px; margin-bottom: 3px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; }
+    button { margin-top: 10px; width: 100%; padding: 7px; border-radius: 6px; border: 1px solid #0f766e; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #fff; color: #111827; border-color: #d1d5db; }
+    .hint { font-size: 11px; color: #4b5563; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>ZeroLeak — Privacy Firewall</h1>
+  <div id="status" class="status warn">Checking local service...</div>
+
+  <label for="mode">Policy mode</label>
+  <select id="mode">
+    <option value="BALANCED">BALANCED</option>
+    <option value="STRICT">STRICT</option>
+    <option value="DEVELOPER">DEVELOPER</option>
+  </select>
+
+  <label for="port">Local service port</label>
+  <input id="port" type="number" value="8765">
+
+  <label for="token">Local token (from %LOCALAPPDATA%\ZeroLeak\token)</label>
+  <input id="token" type="password" placeholder="Paste token once...">
+
+  <button id="saveBtn" type="button">Save Settings</button>
+  <button id="shredBtn" class="secondary" type="button">Shred Current Tab Session</button>
+  <button id="openUiBtn" class="secondary" type="button">Open Local Web UI</button>
+
+  <div class="hint">Right-click selected text on any page → <b>ZeroLeak: Mask selection</b> or <b>Restore selection</b>.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

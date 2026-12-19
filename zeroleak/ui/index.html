@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroLeak — Local Privacy Firewall</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #f59e0b;
+      --ok-bg: #d1fae5;
+      --ok-text: #065f46;
+      --ok-border: #10b981;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    .banner {
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    .banner.full { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .banner.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    main { max-width: 1040px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+    label { font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 6px; }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+    select, button {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.danger { color: var(--danger); border-color: #fca5a5; cursor: pointer; }
+    button { cursor: pointer; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .report {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ZeroLeak — Local Privacy Firewall</h1>
+      <div class="meta">All processing runs locally on this PC. Raw text is never logged.</div>
+    </div>
+    <div class="row" style="margin-top:0">
+      <label for="mode" style="margin:0">Mode</label>
+      <select id="mode">
+        <option value="BALANCED" selected>BALANCED (recommended)</option>
+        <option value="STRICT">STRICT (mask names, orgs, amounts, dates)</option>
+        <option value="DEVELOPER">DEVELOPER (secrets, nets, names, email/phone)</option>
+      </select>
+      <button id="refreshBtn" type="button">Check Status</button>
+    </div>
+  </header>
+
+  <div id="statusBanner" class="banner warn" role="status" aria-live="polite">
+    Checking local AI model status...
+  </div>
+
+  <main>
+    <section class="card">
+      <div class="grid2">
+        <div>
+          <label for="rawInput">1. Text to protect (before pasting into cloud AI)</label>
+          <textarea id="rawInput" placeholder="Paste email, log, .env, chat export, or notes..."></textarea>
+          <div class="row">
+            <button id="protectBtn" class="primary" type="button">Protect Text</button>
+            <button id="copyMaskedBtn" type="button">Copy Masked</button>
+          </div>
+        </div>
+        <div>
+          <label for="maskedOutput">Masked output (safe to copy into cloud AI)</label>
+          <textarea id="maskedOutput" readonly placeholder="Masked text appears here..."></textarea>
+          <div id="protectReport" class="report">No run yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid2">
+        <div>
+          <label for="aiReply">2. Paste the AI reply to restore placeholders</label>
+          <textarea id="aiReply" placeholder="Paste the reply containing «PERSON_1», «EMAIL_1», etc..."></textarea>
+          <div class="row">
+            <button id="restoreBtn" class="primary" type="button">Restore Values</button>
+            <button id="shredBtn" class="danger" type="button">Shred This Session</button>
+          </div>
+        </div>
+        <div>
+          <label for="restoredOutput">Restored reply</label>
+          <textarea id="restoredOutput" readonly placeholder="Restored text appears here..."></textarea>
+          <div id="restoreReport" class="report">No restore yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-top:0">
+        <strong>Active in-RAM sessions (metadata only — never raw values)</strong>
+        <button id="shredAllBtn" class="danger" type="button">Shred All Sessions</button>
+      </div>
+      <div style="margin-top:10px;overflow-x:auto">
+        <table>
+          <thead><tr><th>Session ID</th><th>Surface</th><th>Age (s)</th><th>Masked Counts</th></tr></thead>
+          <tbody id="sessionsBody"><tr><td colspan="4" class="meta">None</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const banner = document.getElementById("statusBanner");
+    const modeSel = document.getElementById("mode");
+    const rawInput = document.getElementById("rawInput");
+    const maskedOutput = document.getElementById("maskedOutput");
+    const protectReport = document.getElementById("protectReport");
+    const aiReply = document.getElementById("aiReply");
+    const restoredOutput = document.getElementById("restoredOutput");
+    const restoreReport = document.getElementById("restoreReport");
+    const sessionsBody = document.getElementById("sessionsBody");
+
+    let sessionId = sessionStorage.getItem("zl_sid") || ("web-" + Math.random().toString(16).slice(2, 10));
+    sessionStorage.setItem("zl_sid", sessionId);
+
+    function setBanner(level, detail) {
+      if (level === "full") {
+        banner.className = "banner full";
+        banner.textContent = "FULL PROTECTION: Local AI + Rules active" + (detail ? " — " + detail : "");
+      } else {
+        banner.className = "banner warn";
+        banner.textContent = "REDUCED PROTECTION: Rules only — names and indirect details may not be masked" + (detail ? " (" + detail + ")" : "");
+      }
+    }
+
+    async function refreshStatus() {
+      try {
+        const h = await fetch("/v1/health").then(r => r.json());
+        if (h.model_state === "ready") setBanner("full", "model ready");
+        else if (h.model_state === "offline_launchable") setBanner("warn", "model will auto-start on first Protect");
+        else setBanner("warn", "local model " + h.model_state);
+      } catch {
+        setBanner("warn", "cannot reach local ZeroLeak service");
+      }
+      try {
+        const s = await fetch("/v1/sessions").then(r => r.json());
+        const rows = s.sessions || [];
+        sessionsBody.innerHTML = rows.length
+          ? rows.map(x => `<tr><td><code>${x.session_id}</code></td><td>${x.surface}</td><td>${x.age_seconds}</td><td>${JSON.stringify(x.counts_by_type)}</td></tr>`).join("")
+          : '<tr><td colspan="4" class="meta">None</td></tr>';
+      } catch {}
+    }
+
+    document.getElementById("protectBtn").onclick = async () => {
+      protectReport.textContent = "Running ZeroLeak...";
+      const res = await fetch("/v1/protect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: rawInput.value, mode: modeSel.value, session_id: sessionId, surface: "web" })
+      });
+      const data = await res.json();
+      if (!res.ok) { protectReport.textContent = "Error: " + (data.error || res.status); return; }
+      sessionId = data.session_id;
+      sessionStorage.setItem("zl_sid", sessionId);
+      maskedOutput.value = data.masked;
+      setBanner(data.protection_level === "full" ? "full" : "warn", data.protection_level);
+      const warns = (data.report.warnings || []).join("; ");
+      protectReport.textContent = `Masked ${data.report.masked} span(s) [${data.protection_level}] ${JSON.stringify(data.report.counts_by_type)}${warns ? " | " + warns : ""}`;
+      refreshStatus();
+    };
+
+    document.getElementById("copyMaskedBtn").onclick = async () => {
+      if (!maskedOutput.value) return;
+      await navigator.clipboard.writeText(maskedOutput.value);
+      protectReport.textContent += " (copied to clipboard)";
+    };
+
+    document.getElementById("restoreBtn").onclick = async () => {
+      const res = await fetch("/v1/restore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: aiReply.value, session_id: sessionId })
+      });
+      const data = await res.json();
+      if (!res.ok) { restoreReport.textContent = "Error: " + (data.error || res.status); return; }
+      restoredOutput.value = data.restored_text;
+      restoreReport.textContent = `Restored ${data.restored} token(s). Unknown: ${(data.unknown_tokens || []).length}. Missing: ${(data.missing_tokens || []).length}.`;
+    };
+
+    document.getElementById("shredBtn").onclick = async () => {
+      await fetch("/v1/shred", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sessionId }) });
+      restoredOutput.value = "";
+      maskedOutput.value = "";
+      protectReport.textContent = "Session shredded.";
+      restoreReport.textContent = "Session shredded.";
+      refreshStatus();
+    };
+
+    document.getElementById("shredAllBtn").onclick = async () => {
+      await fetch("/v1/shred", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ all: true }) });
+      refreshStatus();
+    };
+
+    document.getElementById("refreshBtn").onclick = refreshStatus;
+    refreshStatus();
+  </script>
+</body>
+</html>
